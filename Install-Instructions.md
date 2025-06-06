@@ -32,7 +32,7 @@ is wise to do this when you are logged in as sklaff. Use for example
 the command line "uncompress < sklaff.tar.Z | tar xvof -".
 
 3. Configure SklaffKOM. There are a few files you must edit.  First
-edit the makefile in the sklaff-1.11 directory. If you're not using
+edit the makefile in the sklaff-1.32 directory. If you're not using
 gcc, change CC to something else (cc) and modify "-O2" to "-O" in
 CFLAGS.  Define where you want the sklaff database to reside (default
 /usr/local/sklaff, it you change this, you must change in sklaff.h
