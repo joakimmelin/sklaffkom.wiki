@@ -21,6 +21,8 @@ probably have to change the #defines in some places for new systems.
 
 Sklaffkom currently compiles without too much fuss on 32-bit FreeBSD 12 and 64-bit macOS 15.5 on ARM. 
 
+Please make sure you read **all these instructions** before attempting to put a Sklaffkom system online. 
+
 1. Create a user named "sklaff" on your system. This is the user that
 should own all files used by SklaffKOM and it's also the only person
 that is allowed to run the "sklaffadm" program for SklaffKOM
@@ -193,3 +195,5 @@ AllowTcpForwarding no
 X11Forwarding no
 
 Restart the sshd daemon to put these changes into effect. 
+
+16.** Important, please read this!** The user accounts in Sklaffkom are, as you have probably guessed, regular user accounts in the operating system but with "sklaffkom" set as a login shell instead of sh or bash. There is a caveat to that though: Sklaffkom stores the individual user settings in ~/.plan for each user, i.e user "Joe" will have his settings stored in /home/joe/.plan. This file is however not created automatically when you create a new user account, and Sklaffkom cannot create it itself. Therefor you must create this file and give it proper ownership (i.e to the user to which it belongs) and proper permissions (0644 should be enough). If you do not do this, Sklaffkom will crash and the user will be kicked out and, quite possibly, ejected back to the operating system.  
