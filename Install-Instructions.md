@@ -179,7 +179,7 @@ bug-reports mail "sklaff@skom.se".~~
 use ssh instead. Please edit/add this to /etc/ssh/sshd_config for the user konto (used for applying for a new user account in Sklaffkom. See also instruction 10 in this list): 
 
 Match user konto  
-Banner /etc/loginbanner_create_this_yourself 
+Banner /etc/loginbanner_create_this_yourself
 PasswordAuthentication yes  
 ForceCommand /usr/local/bin/sklaffacct  
 AllowAgentForwarding no  
