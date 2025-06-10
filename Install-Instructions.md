@@ -34,7 +34,7 @@ is wise to do this when you are logged in as sklaff. Use for example
 the command line "uncompress < sklaff.tar.Z | tar xvof -".
 
 3. Configure SklaffKOM. There are a few files you must edit.  First
-edit the makefile in the sklaff-1.32 directory. If you're not using
+edit the makefile in the sklaffkom-1.32 directory. If you're not using
 gcc, change CC to something else (cc) and modify "-O2" to "-O" in
 CFLAGS.  Define where you want the sklaff database to reside (default
 /usr/local/sklaff, it you change this, you must change in sklaff.h
@@ -42,7 +42,7 @@ also) and where you want the exectables to go (default
 /usr/local/bin). Also define LIBS as the extra libraries you need.
 You must almost certainly change this for untested systems.
 
-The next file to edit is sklaff-1.32/sklaff.h. This file defines just
+The next file to edit is sklaffkom-1.32/sklaff.h. This file defines just
 about everything in SklaffKOM. Normally, you just have to change the
 following #defines.
 
@@ -96,7 +96,7 @@ necessary changes.
 The rest of sklaff.h contains function prototypes for all functions in
 SklaffKOM, both for ANSI C and K&R C.
 
-4. Edit SklaffKOMs infofiles. These files reside in sklaff-1.32/etc
+4. Edit SklaffKOMs infofiles. These files reside in sklaffkom-1.32/etc
 and contains system-specific information. The files you should edit
 are.
 
@@ -118,13 +118,14 @@ info - File displayed with the sklaffkom "information" command.
 Contains information about the system in general, i.e. machine, OS,
 version and so on.
 
-5. Time to make it. Just type "make" in sklaff-1.32 and wait. You may
+5. Time to make it. Just type "make" in sklaffkom-1.32 and wait. You may
 have to patch the source files a little to get it through the compiler
-if you're running a system we haven't tested. After a few minutes
-(fast system) you should have three executables, "sklaffkom",
-"sklaffacct" and "sklaffadm". DON'T try to run any of them yet,
-because it won't work.  NEVER STRIP SKLAFFKOM, IT NEEDS THE SYMBOL
-INFORMATION TO RUN.
+if you're running a system we haven't tested. After a few seconds,
+or minutes if you are running on old hardware, you should have three 
+executables: "sklaffkom","sklaffacct" and "sklaffadm". 
+DON'T try to run any of them yet, because it won't work.  
+
+NEVER STRIP SKLAFFKOM, IT NEEDS THE SYMBOL INFORMATION TO RUN.
 
 6. Become root and install SklaffKOM with "make install". This copies
 all executables to where you defined them to go. Don't worry about
