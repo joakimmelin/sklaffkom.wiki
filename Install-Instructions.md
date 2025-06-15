@@ -197,6 +197,10 @@ X11Forwarding no
 
 Restart the sshd daemon to put these changes into effect. 
 
-16. **Important, please read this!** The user accounts in Sklaffkom are, as you have probably guessed, regular user accounts in the operating system but with "sklaffkom" set as a login shell instead of sh or bash. There is a caveat to that though: Sklaffkom stores the individual user settings in ~/.plan for each user, i.e user "Joe" will have his settings stored in /home/joe/.plan. 
+16. **Important, please read this!** The user accounts in Sklaffkom are, as you have probably guessed, regular user accounts in the operating system but with "sklaffkom" set as a login shell instead of sh or bash. 
 
-This file is however not created automatically when you create a new user account, and Sklaffkom cannot create it itself. Therefore you must create this file for each user you create and give the file proper ownership (i.e to the user to which it belongs) and proper permissions (0777 should be enough). If you do not do this, Sklaffkom will crash and the user will be kicked out and, quite possibly, ejected back to the operating system.  
+There is a caveat to that though: Sklaffkom requires a ~/.plan file for each user, i.e user "Joe" will have a /home/joe/.plan file in his home directory. This file is for storing a ".plan" which can be edited from within Sklaffkom.  
+
+Sklaffkom will however crash if this file is not created for each user, regardless if the user actually edits the .plan file or not. 
+
+The .plan file is not created automatically when you create a new user account, and Sklaffkom cannot create it itself. Therefore you must create this file for each user you create and give the file proper ownership (i.e to the user to which it belongs) and proper permissions (0777 should be enough). **If you do not do this, Sklaffkom will crash and the user will be kicked out and, quite possibly, ejected back to the operating systems default shell, which is not good.**
