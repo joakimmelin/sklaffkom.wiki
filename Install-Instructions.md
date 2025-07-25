@@ -206,9 +206,9 @@ The .plan file is not created automatically when you create a new user account, 
 
 **18**. For file transfers i FreeBSD 14 and later, please install the ```lrzsz``` package and make the following changes to ```sklaff.h```: 
 
-```#define UPLOADPRGM      "/usr/local/bin/lrz"
+```#define UPLOADPRGM      "/usr/local/bin/lrz"```
 
-#define DOWNLOADPRGM    "/usr/local/bin/lsz"``` 
+```#define DOWNLOADPRGM    "/usr/local/bin/lsz"``` 
 
 **19**. Install Nethack!  Yes, you can run Nethack from within Sklaffkom.  Please install Nethack on your system and edit ```commands.c``` to set the correct path to Nethack: 
 
