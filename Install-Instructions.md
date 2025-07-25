@@ -1,4 +1,4 @@
-Installation instructions for SklaffKOM v1.32, March 9 1996, February 22 2022, June 6 2025. 
+Installation instructions for SklaffKOM v1.32, March 9 1996, February 22 2022, June 6 2025, July 25 2025.  
 
 What is SklaffKOM?
 ------------------ 
