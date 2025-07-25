@@ -207,5 +207,5 @@ The .plan file is not created automatically when you create a new user account, 
 
 17. For file transfers i FreeBSD 14 and later, please install the ```lrzsz``` package and make the following changes to ```sklaff.h```: 
 
-#define UPLOADPRGM      "/usr/local/bin/lrz" 
+#define UPLOADPRGM      "/usr/local/bin/lrz"\ 
 #define DOWNLOADPRGM    "/usr/local/bin/lsz" 
