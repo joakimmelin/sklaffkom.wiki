@@ -216,9 +216,9 @@ The .plan file is not created automatically when you create a new user account, 
 
 **20**. To get Telnet support in FreeBSD 14, please install the telnetd daemon.  Then edit ```/etc/inetd.conf``` and uncomment the lines for Telnet: 
 
-```telnet  stream  tcp     nowait  root    /usr/local/libexec/telnetd      telnetd
+```telnet  stream  tcp     nowait  root    /usr/local/libexec/telnetd      telnetd```
 
-telnet stream  tcp6    nowait  root    /usr/local/libexec/telnetd      telnetd```
+```telnet stream  tcp6    nowait  root    /usr/local/libexec/telnetd      telnetd```
 
 If you want your Sklaffkom server to answer on another port than the standard port, you can add that service in ```inetd.conf```: 
 
