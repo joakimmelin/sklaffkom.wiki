@@ -44,12 +44,7 @@ You must almost certainly change this for untested systems.
 
 The next file to edit is sklaffkom-1.32/sklaff.h. This file defines just
 about everything in SklaffKOM. Normally, you just have to change the
-following #defines.
-
-~~Target system, this is either BSD, SYSV, DG_UX, UNIXWARE, LINUX,
-ULTRIX, SUNOS or MT_XINU. SYSV means ISC v3.~~
-
-Target system currently used is FreeBSD so please go with that. 
+following #defines:
 
 Language desired, this is either ENGLISH or SWEDISH. The database
 supports multiple languages so you can compile the system once again
@@ -83,7 +78,7 @@ change a lot of defines in this file, in the section "Files used by
 SklaffKOM".
 
 Programs used by SklaffKOM.  Check those and change them if any of
-your common programs reside somwhere else or needs options.  "ls" MUST
+your common programs reside somewhere else or needs options.  "ls" MUST
 output the filenames in ONE column, this is "ls -1" for BSD and just
 "ls" for SYSV in LSOPTIONS.  The *OPT #defines are quite akward, but I
 couldn't find any other way of solving the problem caused by the way
@@ -118,7 +113,12 @@ info - File displayed with the sklaffkom "information" command.
 Contains information about the system in general, i.e. machine, OS,
 version and so on.
 
-5. Time to make it. Just type "make" in sklaffkom-1.32 and wait. You may
+5. Edit the Makefile and define what operating system you want to run 
+Sklaffkom on. If Linux. please remove the -Werror compiler flag. Linux
+support has been tested on Alma Linux 9 and Ubuntu Linux (some of the later
+versions when writing this). 
+
+6. Time to make it. Just type "make" in sklaffkom-1.32 and wait. You may
 have to patch the source files a little to get it through the compiler
 if you're running a system we haven't tested. After a few seconds,
 or minutes if you are running on old hardware, you should have three 
@@ -127,57 +127,52 @@ DON'T try to run any of them yet, because it won't work.
 
 NEVER STRIP SKLAFFKOM, IT NEEDS THE SYMBOL INFORMATION TO RUN.
 
-6. Become root and install SklaffKOM with "make install". This copies
+7. Become root and install SklaffKOM with "make install". This copies
 all executables to where you defined them to go. Don't worry about
 error messages here if they are ignored. The compiler will complain about two files, mailtoss and newstoss, 
 not existing. Just copy mtoss to mailtoss and ntoss to newstoss and try "make install" again. 
 
-7. Install the database files (still as root). THIS DELETES ANY
+8. Install the database files (still as root). THIS DELETES ANY
 PREVIOUS DATABASE FILES, SO BE CAREFUL HERE! Just type "make
 installdb". This creates the directories etc, user and db and installs
 relevant databases for both swedish and english executables.
 
-8. Run "sklaffkom" to start the program (you can't run the program as
+9. Run "sklaffkom" to start the program (you can't run the program as
 root so login as something else). You should get a command prompt and
 should be able to end the program with "logout". If everything looks
 ok, you have probably made it.
 
-9. Normally, users start the program by typing "sklaffkom". If you
+10. Normally, users start the program by typing "sklaffkom". If you
 like to use captive accounts, set the login shell to "sklaffkom". 
-To make this possible, add this line to /etc/shells (this is in FreeBSD 12): 
+To make this possible, add this line to /etc/shells (this is in FreeBSD 12 and later): 
 
 /usr/local/bin/sklaffkom  
 
-10. If you're using captive accounts, you may want to add an account
-for new users.  Do this by creating a user "account" or "konto"
-without a password and with "sklaffacct" as login shell.  "sklaffacct"
-allows a person to choose login name and password, then sends the
-account application by mail to user "sklaff".  All account
-applications are also logged in the file etc/acctlog.
+11. If you're using captive accounts, you may want to add an account for new users.  Do this by creating a user "account" or "konto" without a password and with "sklaffacct" as login shell. "sklaffacct" allows a person to choose login name and password, then sends the account application by mail to user "sklaff". All account applications are also logged in the file etc/acctlog.
 
 To make this work, please add this to /etc/shells (this is in FreeBSD 12 and later): 
 
 /usr/local/bin/sklaffacct
 
-See also instruction 14 in this list. 
+See also instruction 15 in this list. 
 
-11. "sklaffadm" if fairly easy to use. Just type "sklaffadm" to get a
+12. "sklaffadm" if fairly easy to use. Just type "sklaffadm" to get a
 list of possible commands.  Use this to delete texts and snoop around
 in the database, as well as disable and enable users and change their
 paydate (for how long they have paid, in format YYMMDD).
 
-12. The user documentationen for the system is available with an
+13. The user documentation for the system is available with an
 online "help" command. Detailed system documentation doesn't exists
 yet, but see the file ADDING for information on adding your own
 commands to SklaffKOM.
 
-~~13. SklaffKOM has a mailinglist called "sklaffkom-list@skom.se".  If
+~~14. SklaffKOM has a mailinglist called "sklaffkom-list@skom.se".  If
 you are interested in discussions about SklaffKOM, please join this
 list by mailing "sklaffkom-list-request@skom.se".  For questions and
 bug-reports mail "sklaff@skom.se".~~
 
-14. Sklaffkom was written in a time where Telnet was still an acceptable way of logging in to remote computers. Today, we'd rather
-use ssh instead. Please edit/add this to /etc/ssh/sshd_config for the user konto (used for applying for a new user account in Sklaffkom. See also instruction 10 in this list): 
+15. Sklaffkom was written in a time where Telnet was still an acceptable way of logging in to remote computers. Today, we'd rather
+use ssh instead. Please edit/add this to /etc/ssh/sshd_config for the user konto (used for applying for a new user account in Sklaffkom. See also instruction 11 in this list): 
 
 Match user konto  
 Banner /etc/loginbanner_create_this_yourself\
@@ -189,7 +184,7 @@ X11Forwarding no
 
 Restart the sshd daemon to put these changes into effect. 
 
-15. To secure regular usage of SSH, please enter these settings into /etc/ssh/sshd_config: 
+16. To secure regular usage of SSH, please enter these settings into /etc/ssh/sshd_config: 
 
 AllowAgentForwarding no  
 AllowTcpForwarding no  
@@ -197,7 +192,7 @@ X11Forwarding no
 
 Restart the sshd daemon to put these changes into effect. 
 
-16. **Important, please read this!** The user accounts in Sklaffkom are, as you have probably guessed, regular user accounts in the operating system but with "sklaffkom" set as a login shell instead of sh or bash. 
+17. **Important, please read this!** The user accounts in Sklaffkom are, as you have probably guessed, regular user accounts in the operating system but with "sklaffkom" set as a login shell instead of sh or bash. 
 
 There is a caveat to that though: Sklaffkom requires a ~/.plan file for each user, i.e user "Joe" will have a /home/joe/.plan file in his home directory. This file is for storing a ".plan" which can be edited from within Sklaffkom.  
 
@@ -205,8 +200,12 @@ Sklaffkom will however crash if this file is not created for each user, regardle
 
 The .plan file is not created automatically when you create a new user account, and Sklaffkom cannot create it itself. Therefore you must create this file for each user you create and give the file proper ownership (i.e to the user to which it belongs) and proper permissions (0777 should be enough). **If you do not do this, Sklaffkom will crash and the user will be kicked out and, quite possibly, ejected back to the operating systems default shell, which is not good.**
 
-17. For file transfers i FreeBSD 14 and later, please install the ```lrzsz``` package and make the following changes to ```sklaff.h```: 
+18. For file transfers i FreeBSD 14 and later, please install the ```lrzsz``` package and make the following changes to ```sklaff.h```: 
 
 #define UPLOADPRGM      "/usr/local/bin/lrz"
 
 #define DOWNLOADPRGM    "/usr/local/bin/lsz" 
+
+19. Install Nethack!  Yes, you can run Nethack from within Sklaffkom.  Please install Nethack on your system and edit ```commands.c``` to set the correct path to Nethack: 
+
+```char nethack_path[256] = "/usr/local/bin/nethack";  /* default path */```
