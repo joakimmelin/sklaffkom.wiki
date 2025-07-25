@@ -155,7 +155,7 @@ allows a person to choose login name and password, then sends the
 account application by mail to user "sklaff".  All account
 applications are also logged in the file etc/acctlog.
 
-To make this work, please add this to /etc/shells (this is in FreeBSD 12): 
+To make this work, please add this to /etc/shells (this is in FreeBSD 12 and later): 
 
 /usr/local/bin/sklaffacct
 
@@ -204,3 +204,8 @@ There is a caveat to that though: Sklaffkom requires a ~/.plan file for each use
 Sklaffkom will however crash if this file is not created for each user, regardless if the user actually edits the .plan file or not. 
 
 The .plan file is not created automatically when you create a new user account, and Sklaffkom cannot create it itself. Therefore you must create this file for each user you create and give the file proper ownership (i.e to the user to which it belongs) and proper permissions (0777 should be enough). **If you do not do this, Sklaffkom will crash and the user will be kicked out and, quite possibly, ejected back to the operating systems default shell, which is not good.**
+
+17. For file transfers i FreeBSD 14 and later, please install the ```lrzsz``` package and make the following changes to ```sklaff.h```: 
+
+#define UPLOADPRGM      "/usr/local/bin/lrz" 
+#define DOWNLOADPRGM    "/usr/local/bin/lsz" 
