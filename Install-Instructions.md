@@ -176,7 +176,9 @@ list by mailing "sklaffkom-list-request@skom.se".  For questions and
 bug-reports mail "sklaff@skom.se".~~
 
 **15**. Sklaffkom was written in a time where Telnet was still an acceptable way of logging in to remote computers. Today, we'd rather
-use ssh instead. Please edit/add this to /etc/ssh/sshd_config for the user konto (used for applying for a new user account in Sklaffkom. See also instruction 11 in this list): 
+use ssh instead. If you still want to support Telnet logins for your users, please see number 20 in this document. 
+
+Please edit/add this to /etc/ssh/sshd_config for the user konto (used for applying for a new user account in Sklaffkom. See also instruction 11 in this list): 
 
 Match user konto  
 Banner /etc/loginbanner_create_this_yourself\
