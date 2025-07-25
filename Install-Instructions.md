@@ -130,8 +130,7 @@ NEVER STRIP SKLAFFKOM, IT NEEDS THE SYMBOL INFORMATION TO RUN.
 
 7. Become root and install SklaffKOM with "make install". This copies
 all executables to where you defined them to go. Don't worry about
-error messages here if they are ignored. The compiler will complain about two files, mailtoss and newstoss, 
-not existing. Just copy mtoss to mailtoss and ntoss to newstoss and try "make install" again. 
+error messages here if they are ignored. 
 
 8. Install the database files (still as root). THIS DELETES ANY
 PREVIOUS DATABASE FILES, SO BE CAREFUL HERE! Just type "make
@@ -144,16 +143,20 @@ should be able to end the program with "logout". If everything looks
 ok, you have probably made it.
 
 10. Normally, users start the program by typing "sklaffkom". If you
-like to use captive accounts, set the login shell to "sklaffkom". 
+like to use captive accounts, set the login shell to "sklaffkom" for every user you DO NOT want to have shell access. 
 To make this possible, add this line to /etc/shells (this is in FreeBSD 12 and later): 
 
 /usr/local/bin/sklaffkom  
 
-11. If you're using captive accounts, you may want to add an account for new users.  Do this by creating a user "account" or "konto" without a password and with "sklaffacct" as login shell. "sklaffacct" allows a person to choose login name and password, then sends the account application by mail to user "sklaff". All account applications are also logged in the file etc/acctlog.
+11. If you're using captive accounts, you may want to add an account for new users.  Do this by creating a user "account" or "konto" without a password and with "sklaffacct" as login shell. To make this work, please add this to /etc/shells (this is in FreeBSD 12 and later): 
 
-To make this work, please add this to /etc/shells (this is in FreeBSD 12 and later): 
+```/usr/local/bin/sklaffacct```
 
-/usr/local/bin/sklaffacct
+"sklaffacct" allows a person to choose login name and password, then sends the account application by mail to user "sklaff". All account applications are also logged in the file etc/acctlog. Make sure you either login with the "sklaff" account regularly or setup mail forwarding for the user sklaff in /etc/aliases: 
+
+sklaff: youremail@domain.tld
+
+Don't forget to run ```newaliases``` and restart Postfix or Sendmail (Postfix is highly recommended and works fine on FreeBSD and is more or less the standard choice in the Linux world these days). 
 
 See also instruction 15 in this list. 
 
