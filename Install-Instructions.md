@@ -19,7 +19,7 @@ get it up and running. Since I don't know very much about what differs
 between UNIX-systems, the various #defines are quite braindead. You
 probably have to change the #defines in some places for new systems.
 
-Sklaffkom currently compiles without too much fuss on 32-bit FreeBSD 12, 32-bit FreeBSD 14, 64-bit Linux (Alma Linux 9 and Ubuntu) 
+Sklaffkom currently compiles without too much fuss on 32-bit FreeBSD 12 or later (recommended!), 64-bit Linux (Alma Linux 9 and Ubuntu) 
 and 64-bit macOS 15.5 on ARM. 
 
 Please make sure you read **all these instructions** before attempting to put a Sklaffkom system online. 
