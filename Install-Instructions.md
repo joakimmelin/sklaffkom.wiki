@@ -208,12 +208,12 @@ The .plan file is not created automatically when you create a new user account, 
 
 **18**. For file transfers with SKlaffkom running on Linux and FreeBSD 14 and later, please install and compile ```lrzsz``` from [this repo](https://github.com/loppanloppis/lrzsz.git) and make the following changes to ```sklaff.h```: 
 
-```#define UPLOADPRGM      "/usr/local/bin/lrz"```
-```#define ULOPT1          "-Eq"```
-```#define DOWNLOADPRGM    "/usr/local/bin/lsz"```
-```#define DLOPT1          "-Eq"```
-```#define DLOPT2          ""```
-```#define DLOPT3          ""```
+```#define UPLOADPRGM      "/usr/local/bin/lrz"```<br>
+```#define ULOPT1          "-Eq"```<br>
+```#define DOWNLOADPRGM    "/usr/local/bin/lsz"```<br>
+```#define DLOPT1          "-Eq"```<br>
+```#define DLOPT2          ""```<br>
+```#define DLOPT3          ""```<br>
 
 Binary files for 64-bit Linux and 32-bit FreeBSD are available [here](https://sklaff.dev/files/). 
 
