@@ -223,7 +223,11 @@ More information is available [here](https://github.com/joacimmelin/sklaffkom-1.
 
 ```char nethack_path[256] = "/usr/local/bin/nethack";  /* default path */```
 
-**20**. To get Telnet support in FreeBSD 14, please install the telnetd daemon.  Then edit ```/etc/inetd.conf``` and uncomment the lines for Telnet: 
+**20**. Telnet support is a bit tricky these days. To get telnetd to accept incoming connections in Alma Linux 9 and onwards you need Xinetd installed but that has been removed from the Alma Linux 9 repository. For FreeBSD 14 it's doable but not recommended. 
+
+To get Telnet support in FreeBSD 14, please install the telnetd daemon.  
+
+Then edit ```/etc/inetd.conf``` and uncomment the lines for Telnet: 
 
 ```telnet  stream  tcp     nowait  root    /usr/local/libexec/telnetd      telnetd```
 
