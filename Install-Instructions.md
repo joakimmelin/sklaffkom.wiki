@@ -206,11 +206,18 @@ Sklaffkom will however crash if this file is not created for each user, regardle
 
 The .plan file is not created automatically when you create a new user account, and Sklaffkom cannot create it itself. Therefore you must create this file for each user you create and give the file proper ownership (i.e to the user to which it belongs) and proper permissions (0777 should be enough). **If you do not do this, Sklaffkom will crash and the user will be kicked out and, quite possibly, ejected back to the operating systems default shell, which is not good.**
 
-**18**. For file transfers i FreeBSD 14 and later, please install the ```lrzsz``` package and make the following changes to ```sklaff.h```: 
+**18**. For file transfers with SKlaffkom running on Linux and FreeBSD 14 and later, please install and compile ```lrzsz``` from [this repo](https://github.com/loppanloppis/lrzsz.git) and make the following changes to ```sklaff.h```: 
 
 ```#define UPLOADPRGM      "/usr/local/bin/lrz"```
+```#define ULOPT1          "-Eq"```
+```#define DOWNLOADPRGM    "/usr/local/bin/lsz"```
+```#define DLOPT1          "-Eq"```
+```#define DLOPT2          ""```
+```#define DLOPT3          ""```
 
-```#define DOWNLOADPRGM    "/usr/local/bin/lsz"``` 
+Binary files for 64-bit Linux and 32-bit FreeBSD are available [here](https://sklaff.dev/files/). 
+
+More information is available [here](https://github.com/joacimmelin/sklaffkom-1.32/pull/28). 
 
 **19**. Install Nethack!  Yes, you can run Nethack from within Sklaffkom.  Please install Nethack on your system and edit ```commands.c``` to set the correct path to Nethack: 
 
