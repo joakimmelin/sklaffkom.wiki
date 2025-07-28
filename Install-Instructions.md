@@ -37,7 +37,12 @@ the command line "uncompress < sklaff.tar.Z | tar xvof -".
 **3**. Configure SklaffKOM. There are a few files you must edit.  First
 edit the makefile in the sklaffkom-1.32 directory. If you're not using
 gcc, change CC to something else (cc) and modify "-O2" to "-O" in
-CFLAGS.  Define where you want the sklaff database to reside (default
+CFLAGS.  If you compiling Sklaffkom in FreeBSD, please remove 
+the ```-lbsd```flag from the following line: 
+
+```LIBS=-lsklaff -lbsd -lm```
+
+Define where you want the sklaff database to reside (default
 /usr/local/sklaff, it you change this, you must change in sklaff.h
 also) and where you want the exectables to go (default
 /usr/local/bin). Also define LIBS as the extra libraries you need.
