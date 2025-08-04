@@ -6,7 +6,7 @@ Inn is a fine piece of software but also a pig to configure so please follow our
 
 # Installing software (FreeBSD)
 
-As root install inn with command ```pkg install inn-2.7.3```, You also need ```sudo```so please install that with ```pkg install sudo```. 
+As root install inn with command ```pkg install inn-2.7.3```, You also need ```sudo``` so please install that with ```pkg install sudo```. 
 
 Next, you need to edit ```sklaff.h``` and change a few lines: 
 
@@ -32,13 +32,13 @@ artcutoff: 1825
 
 Make sure your configuration is correct by running ```sudo -u news /usr/local/news/bin/./inncheck -av -pedantic```. Unless it screams bloody murder you are good to go. 
 
-Create a missing directory with ```mkdir -p /usr/local/news/db/```. Then run ```/usr/local/news/bin/makehistory``` and finally start innd with ```sudo -u news /usr/local/news/bin/rc.news```. 
+Create a missing directory with ```mkdir -p /usr/local/news/db/```. Then run ```/usr/local/news/bin/makehistory```. 
 
 # Configure news feeds (FreeBSD)
 
-There are two free news feed providers: [BlueWorld Hosting](https://usenet.blueworldhosting.com) and [Eternal September](https://www.eternal-september.org/). For this exercise we are using BlueWorld Hosting but both are fine Usenet providers. BlueWorld Hosting does not require a login and password, while Eternal September does. 
+There are two (known to us) free news feed providers: [BlueWorld Hosting](https://usenet.blueworldhosting.com) and [Eternal September](https://www.eternal-september.org/). For this exercise we are using BlueWorld Hosting but both are fine Usenet providers. BlueWorld Hosting does not require a login and password, while Eternal September does. 
 
-In the root directory please create a file called ```pullnews.marks```: ```touch /root/pullmarks.news```
+In the root home directory please create a file called ```pullnews.marks```: ```touch /root/pullmarks.news```
 
 The file must have the following formatting (including four (4) spaces for each line where a news group is named. Not a tab, but spaces): 
 ```
@@ -67,7 +67,7 @@ news.blueworldhosting.com
 
 Save the file and exit your editor of choice. Unless you are using [Emacs](https://techrights.org/wp-content/uploads/2019/10/emacs-meme.jpg), then you have to reboot your computer to exit. 
 
-Next step is to start Innd. This done by running ```sudo -u news /usr/local/news/bin/rc.news```.  After that, you need to add each news group to your active file for innd. For some reason you can't simply run this command with a complete path so you have to move to the correct directory to do so: ```cd /usr/local/news/bin```. Then run ```sudo -u news ./ctlinnd newgroup <name_of_newsgroup>```. The software will respond with a simple "OK" but there is no error checking here so make sure you enter each news group name correct. 
+Next step is to start inn. This done by running ```sudo -u news /usr/local/news/bin/rc.news```.  After that, you need to add each news group to your active file for inn. For some reason you can't simply run this command with a complete path so you have to move to the correct directory to do so: ```cd /usr/local/news/bin```. Then run ```sudo -u news ./ctlinnd newgroup <name_of_newsgroup>```. The software will respond with a simple "OK" but there is no error checking here so make sure you enter each news group name correct. 
 
 # Downloading news articles (FreeBSD)
 
@@ -92,11 +92,11 @@ You get the idea - each news group need to be imported (or "tossed") by ```newst
 
 Run this every couple of hours or so once your initial run of ```/usr/local/news/bin/./pullnews -k50``` is completed. 
 
-# Monitoring status via http
+# Monitoring status via http (FreeBSD)
 
 <a href="https://github.com/user-attachments/assets/8e4372cc-235d-46de-ac8a-b9936d23eaf7"><img width="auto" height="450" alt="inn_http_example" src="https://github.com/user-attachments/assets/8e4372cc-235d-46de-ac8a-b9936d23eaf7" /></a>
 
-Innd has a static web page (/usr/local/news/http/inn_status.html) that updates automatically every couple of minutes. You can view this with Curl or Wget but a much more interesting way of viewing it is via a proper web server. Install your favorite web server in FreeBSD and create the vhost required for it. This example is for Nginx: 
+Inn has a static status web page (/usr/local/news/http/inn_status.html) that updates automatically every couple of minutes. You can view this with Curl or Wget but a much more interesting way of viewing it is via a proper web server. Install your favorite web server in FreeBSD and create the vhost required for it. This example is for Nginx: 
 
 ```
 server {
