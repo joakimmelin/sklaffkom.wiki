@@ -67,7 +67,7 @@ news.blueworldhosting.com
 
 Save the file and exit your editor of choice. Unless you are using [Emacs](https://techrights.org/wp-content/uploads/2019/10/emacs-meme.jpg), then you have to reboot your computer to exit. 
 
-Next step is to start Innd. This done by running ```sudo -u news /usr/local/news/bin/rc.news```.  After that, you need to add each news group to your active file for innd. For some reason you can't simply run this command with a complete command line so you have to move to the correct directory to do so: ```cd /usr/local/news/bin```. Then run ```sudo -u news ./ctlinnd newgroup <name_of_newsgroup>```. The software will respond with a simple "OK" but there is no error checking here so make sure you enter each news group name correct. 
+Next step is to start Innd. This done by running ```sudo -u news /usr/local/news/bin/rc.news```.  After that, you need to add each news group to your active file for innd. For some reason you can't simply run this command with a complete path so you have to move to the correct directory to do so: ```cd /usr/local/news/bin```. Then run ```sudo -u news ./ctlinnd newgroup <name_of_newsgroup>```. The software will respond with a simple "OK" but there is no error checking here so make sure you enter each news group name correct. 
 
 # Downloading news articles (FreeBSD)
 
