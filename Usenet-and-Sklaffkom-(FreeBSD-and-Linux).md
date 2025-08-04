@@ -1,6 +1,6 @@
 # Introduction
 
-Sklaffkom has had built in support for email via SMTP and news via [Usenet](https://en.wikipedia.org/wiki/Usenet) since the mid 90's but the documentation on how both actually works has been non-existent.  The absolute majority of the work seen here has been done by [Peter London](https://github.com/loppanloppis/) who has gone through the source code, fixed a few bugs and together with [me](https://github.com/joacimmelin) testing his findings on FreeBSD, made the whole thing work in Linux, reading my complaints when it doesn't work and finally figuring things out together. 
+Sklaffkom has had built in support for email via SMTP and news via [Usenet](https://en.wikipedia.org/wiki/Usenet) since the mid 90's but the documentation on how both actually works has been non-existent.  The absolute majority of the work found here has been done by [Peter London](https://github.com/loppanloppis/) who has gone through the source code, fixed a few bugs and together with [me](https://github.com/joacimmelin) testing his findings on FreeBSD, made the whole thing work in Linux, reading my complaints when it doesn't work and finally figuring things out together.
 
 Inn is a fine piece of software but also a pig to configure so please follow our instructions to the letter to get this to work. If you have suggestions and/or corrections please create an [issue](https://github.com/joacimmelin/sklaffkom/issues). 
 
