@@ -68,7 +68,7 @@ The next thing you need to check is if these lines are as listed here:
 #mail_spool_directory = /var/spool/mail
 ```
 
-Yes, they should all be commented out.   The explanation comes in ```sklaff.h```: 
+Yes, they should all be commented out.   The explanation comes via ```sklaff.h```: 
 
 ```#define MBOX_DB         SKLAFFDIR "/mbox"```
 
