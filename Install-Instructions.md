@@ -124,7 +124,7 @@ Sklaffkom on. If Linux. please remove the -Werror compiler flag. Linux
 support has been tested on Alma Linux 9 and Ubuntu Linux (some of the later
 versions when writing this). 
 
-**6**. Time to make it. Just type "make" in sklaffkom-1.32 and wait. You may
+**6**. Time to compile Sklaffkom. Just type "make" in /sklaffkom-1.32 and wait. You may
 have to patch the source files a little to get it through the compiler
 if you're running a system we haven't tested. After a few seconds,
 or minutes if you are running on old hardware, you should have three 
