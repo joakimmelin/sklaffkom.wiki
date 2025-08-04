@@ -1,0 +1,70 @@
+# Preface
+
+Since Sklaffkom is running in a Unix/Linux environment, it's quite easy to get SMTP and email running. At least if you don't take into account the mess that surrounds smtp and email these days with spam, DMARC, SPF, DKIM, sending email to other hosts on the Internet, and so on.  If you do not know what this is, it is **highly suggested you read up on all of this first** because by enabling smtp and email in Sklaffkom means you are effectively running an email server. 
+
+Email in Sklaffkom is ascii only, very much like reading email with Mutt or from the command line in a Unix system. There are no way to view or deal with attached files and HTML email will look like crap. Therefor should email in Sklaffkom be regarded as a novelty at best. A very, very cool novelty that, when it works, will bring you back to the days of a better Internet free from junk. 
+
+#Running a email server from your home
+
+[My Sklaffkom installation](https://www.sklaffkom.se) is running in a virtual server under Proxmox in my apartment over a consumer grade internet connection. And as everybody know, these days port 25 (SMTP) is blocked for incoming and most likely also for outgoing traffic. This is one way your ISP is trying to stop you from either running a misconfigured email server (aka open relay) from your home, or making sure that your hacked Windows box doesn't send millions of spam emails to people around the world resulting in your ISP getting a bad reputation.  This is all good. 
+
+So I did what every normal person would do: I decided to run my email server at home, side by side with my Sklaffkom server.  
+
+To accomplish this I have a email relay server running the [Proxmox mail gateway](https://www.proxmox.com/en/products/proxmox-mail-gateway/overview), a fine and proper piece of software. This allows me to route email for all my domains to any target server I want, over any port I want.  For about €10 per month I rent my virtual private server and run the email relay server (which also stops spam, malware, etc). 
+
+This is also all good. 
+
+My email server, and my Sklaffkom server, gets their incoming email via this relay server, and they both send their outgoing email via this same relay server. 
+
+This is, without question, all good. 
+
+With this little preface out of the way, let's get cracking shall we? 
+
+#MTA (FreeBSD)
+
+First of all, you will need a message transfer agent (MTA). There is none installed as standard in FreeBSD 14 but common sense and good taste suggests you use [Postfix](https://www.postfix.org).   Install it with ```pkg install postfix```.  Since Postfix is a slot-in replacement for [Sendmail](https://en.wikipedia.org/wiki/Sendmail) this will also work fine with Sklaffkom. 
+
+Edit ```/usr/local/etc/postfix/main.cf``` and make sure the following is configured: 
+
+```
+myhostname = hostname.domain.tld
+mydomain = domain.tld
+myorigin = domain.tld
+inet_interfaces = all
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+local_recipient_maps = unix:passwd.byname $alias_maps
+mynetworks_style = subnet
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
+relay_domains = sklaffkom.se
+```
+
+There are two more lines that may need altering if you are using an email relay server like I do: 
+
+```mynetworks = 127.0.0.0/8 10.0.2.0/24 relayserverip/subnet```
+
+The networks here should be localhost, your local subnet in which the server runs and, if used, the email server that forwards email to your sklaffkom server.  This is also the server you relay outgoing email via: 
+
+```relayhost = hostname.domain.tld:port```
+
+The next thing you need to check is if these lines are as listed here: 
+
+```
+#home_mailbox = Mailbox
+#home_mailbox = Maildir/
+#mail_spool_directory = /var/mail
+#mail_spool_directory = /var/spool/mail
+```
+
+Yes, they should all be commented out.   The explanation comes in ```sklaff.h```: 
+
+```#define MBOX_DB         SKLAFFDIR "/mbox"```
+
+Sklaffkom and ```mailtoss``` reads email in the users mbox directory in their home directory.  Maybe this can be changed to something more modern in the future but it works so let's stick with it for now. 
+
+If you dig around some more in ```sklaff.h``` you may notice this line: 
+
+```#define MAILPRGM        "/usr/sbin/sendmail --"```
+
+Sklaffkom was written when Sendmail was king and Postfix wasn't invented yet. But luckily this works fine even if you don't have sendmail installed on your Sklaffkom server. So please don't touch it for now. 
+
+That's it!  
