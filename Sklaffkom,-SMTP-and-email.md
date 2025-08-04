@@ -26,7 +26,7 @@ This is, without question, all good.
 
 With this little preface out of the way, let's get cracking shall we? 
 
-#MTA (FreeBSD)
+# MTA (FreeBSD)
 
 First of all, you will need a message transfer agent (MTA). There is none installed as standard in FreeBSD 14 but common sense and good taste suggests you use [Postfix](https://www.postfix.org).   Install it with ```pkg install postfix```.  Since Postfix is a slot-in replacement for [Sendmail](https://en.wikipedia.org/wiki/Sendmail) this will also work fine with Sklaffkom. 
 
