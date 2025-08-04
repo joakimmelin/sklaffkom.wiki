@@ -1,10 +1,16 @@
 # Preface
 
-Since Sklaffkom is running in a Unix/Linux environment, it's quite easy to get SMTP and email running. At least if you don't take into account the mess that surrounds smtp and email these days with spam, DMARC, SPF, DKIM, sending email to other hosts on the Internet, and so on.  If you do not know what this is, it is **highly suggested you read up on all of this first** because by enabling smtp and email in Sklaffkom means you are effectively running an email server. 
+Since Sklaffkom is running in a Unix/Linux environment, it's quite easy to get SMTP and email running. At least if you don't take into account the mess that surrounds smtp and email these days with spam, DMARC, SPF, DKIM, sending email to other hosts on the Internet, and so on.  If you do not know what this is, it is **highly suggested you read up on all of this first** because by enabling smtp and email in Sklaffkom means **you are effectively running an internet facing email server**. 
 
-Email in Sklaffkom is ascii only, very much like reading email with Mutt or from the command line in a Unix system. There are no way to view or deal with attached files and HTML email will look like crap. Therefor should email in Sklaffkom be regarded as a novelty at best. A very, very cool novelty that, when it works, will bring you back to the days of a better Internet free from junk. 
+Email in Sklaffkom is ascii only, very much like reading email with Mutt or from the command line in a Unix system. There are no way to view or deal with attached files and HTML email will look like crap. Therefor should email in Sklaffkom be regarded as a novelty at best. 
 
-#Running a email server from your home
+A very, very cool novelty that, when it works, will bring you back to the days of a better Internet free from junk. 
+
+# Running a "email server" from your home
+
+As previously mentioned, running internet email via SMTP to your Sklaffkom server is effectively running an internet facing email server with all the baggage that comes with it. 
+
+I'm stressing this because if you get this wrong you will most likely be banned by your ISP. 
 
 [My Sklaffkom installation](https://www.sklaffkom.se) is running in a virtual server under Proxmox in my apartment over a consumer grade internet connection. And as everybody know, these days port 25 (SMTP) is blocked for incoming and most likely also for outgoing traffic. This is one way your ISP is trying to stop you from either running a misconfigured email server (aka open relay) from your home, or making sure that your hacked Windows box doesn't send millions of spam emails to people around the world resulting in your ISP getting a bad reputation.  This is all good. 
 
