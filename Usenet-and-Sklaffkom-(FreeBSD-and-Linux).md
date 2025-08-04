@@ -1,0 +1,112 @@
+# Introduction
+
+Sklaffkom has had built in support for email and news since the mid 90's but the documentation on how both actually works has been non-existent.  The absolute majority of the work seen here has been done by [Peter London](https://github.com/loppanloppis/) who has gone through the source code, fixed a few bugs and together with [me](https://github.com/joacimmelin) testing his findings on FreeBSD, complaining a bit when it doesn't work and finally figuring things out. 
+
+Inn is a fine piece of software but also a pig to configure so please follow our instructions to the letter to get this to work. If you have suggestions and/or corrections please create an [issue](https://github.com/joacimmelin/sklaffkom/issues). 
+
+# Installing software (FreeBSD)
+
+As root install inn with command ```pkg install inn-2.7.3```, You also need ```sudo```so please install that with ```pkg install sudo```. 
+
+Next, you need to edit ```sklaff.h``` and change a few lines: 
+
+```
+#define NEWS_SPOOL      "/var/spool/news/articles"
+#define NEWS_GROUPS     "/usr/local/news/db/active"
+#define NEWSPRGM        "/usr/bin/inews"
+```
+
+Compile with ```make```, then run ```make install``` and last but not least copy ```newstoss``` to ```/usr/local/bin```. 
+
+Edit /usr/local/news/etc/inn.conf and change the following lines: 
+
+```
+organization: "The name of your BBS" 
+pathhost: news.yourdomain.tld  
+ovmethod: tradindexed  
+domain: yourdomain.tld 
+artcutoff: 1825
+```
+
+```artcutoff: 1825``` means you will try to collect and import news articles up to five years old. Don't worry, there will not be a lot of them. 
+
+Make sure your configuration is correct by running ```sudo -u news /usr/local/news/bin/./inncheck -av -pedantic```. Unless it screams bloody murder you are good to go. 
+
+Create a missing directory with ```mkdir -p /usr/local/news/db/```. Then run ```/usr/local/news/bin/makehistory``` and finally start innd with ```sudo -u news /usr/local/news/bin/rc.news```. 
+
+# Configure news feeds (FreeBSD)
+
+There are two free news feed providers: [BlueWorld Hosting](https://usenet.blueworldhosting.com) and [Eternal September](https://www.eternal-september.org/). For this exercise we are using BlueWorld Hosting but both are fine Usenet providers. BlueWorld Hosting does not require a login and password, while Eternal September does. 
+
+In the root directory please create a file called ```pullnews.marks```: ```touch /root/pullmarks.news```
+
+The file must have the following formatting (including four (4) spaces for each line where a news group is named. Not a tab, but spaces): 
+```
+#Format: (date is epoch seconds)
+#hostname[:port][_tlsmode] [username password]
+#     group date high
+news.blueworldhosting.com
+    comp.bbs.misc
+```
+
+Here we are downloading the news group ```comp.bbs.misc```. If you want to download more news groups just add them on subsequent lines: 
+
+```
+# Format: (date is epoch seconds)
+# hostname[:port][_tlsmode] [username password]
+#     group date high
+news.blueworldhosting.com
+    alt.2600
+    alt.os.linux.mint
+    comp.bbs.misc
+    comp.lang.misc
+    comp.mobile.android
+    comp.os.linux.advocacy
+    comp.os.linux.misc
+```
+
+Save the file and exit your editor of choice. Unless you are using [Emacs](https://techrights.org/wp-content/uploads/2019/10/emacs-meme.jpg), then you have to reboot your computer to exit. 
+
+Next step is to start Innd. This done by running ```sudo -u news /usr/local/news/bin/rc.news```.  After that, you need to add each news group to your active file for innd. For some reason you can't simply run this command with a complete command line so you have to move to the correct directory to do so: ```cd /usr/local/news/bin```. Then run ```sudo -u news ./ctlinnd newgroup <name_of_newsgroup>```. The software will respond with a simple "OK" but there is no error checking here so make sure you enter each news group name correct. 
+
+# Downloading news articles (FreeBSD)
+
+Now it's time to start download news articles. Please note: this will take **a lot of time** the first time you run this command so either run this in a screen session or via a ssh session you don't plan to exit any time soon.  Running from a laptop? Make sure it doesn't go into power save mode... 
+
+As root, run ```/usr/local/news/bin/./pullnews -k50```. Now, you sit back and wait as this can take a day or even more depending on how many news groups you are downloading. 
+
+# Usenet in Sklaffkom (FreeBSD)
+
+In Sklaffkom, create a new conference ("möte" in Swedish) and name it *exactly* as it's called. If it's called ```alt.2600``` then don't name it ```alt.2600 rulez!``` in Sklaffkom.  Make sure to set the conference type to ```news```. 
+
+# Automation (FreeBSD)
+
+Naturally, you want to automate the import of news articles to Sklaffkom.  Create a script that looks something like this: 
+```
+/usr/local/news/bin/./pullnews -k50
+sudo -u sklaff /usr/local/bin/newstoss comp.bbs.misc
+sudo -u sklaff /usr/local/bin/newstoss alt.2600
+```
+
+You get the idea - each news group need to be imported (or "tossed") by ```newstoss``` individually and it need to be run by the ```sklaff```, otherwise Sklaffkom will crash when a user tries to read a news group article. 
+
+Run this every couple of hours or so once your initial run of ```/usr/local/news/bin/./pullnews -k50``` is completed. 
+
+
+# Installing software (Linux)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
