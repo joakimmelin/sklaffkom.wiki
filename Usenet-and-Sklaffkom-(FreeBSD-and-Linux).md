@@ -92,10 +92,9 @@ You get the idea - each news group need to be imported (or "tossed") by ```newst
 
 Run this every couple of hours or so once your initial run of ```/usr/local/news/bin/./pullnews -k50``` is completed. 
 
-# Monitoring status via Nginx
+# Monitoring status via http
 
-<img width="auto" height="auto" alt="inn_http_example" src="https://github.com/user-attachments/assets/8e4372cc-235d-46de-ac8a-b9936d23eaf7" />
-
+<img width="auto" height="250" alt="inn_http_example" src="https://github.com/user-attachments/assets/8e4372cc-235d-46de-ac8a-b9936d23eaf7" />
 
 Innd has a static web page (/usr/local/news/http/inn_status.html) that updates automatically every couple of minutes. You can view this with Curl or Wget but a much more interesting way of viewing it is via a proper web server. Install your favorite web server in FreeBSD and create the vhost required for it. This example is for Nginx: 
 
