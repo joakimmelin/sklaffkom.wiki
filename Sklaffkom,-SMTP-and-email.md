@@ -41,8 +41,15 @@ mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
 local_recipient_maps = unix:passwd.byname $alias_maps
 mynetworks_style = subnet
 smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination
-relay_domains = sklaffkom.se
+relay_domains = domain.tld
 ```
+```hostname.domain.tld``` is the real actual public hostname and domain name Your Sklaffkom server uses.  
+
+Example: 
+
+```sklaffkom.foo.bar```
+
+Where it says ```domain.tld``` in the above example, replace it with your real actual domain name. 
 
 There are two more lines that may need altering if you are using an email relay server like I do: 
 
