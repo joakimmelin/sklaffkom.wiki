@@ -73,4 +73,27 @@ If you dig around some more in ```sklaff.h``` you may notice this line:
 
 Sklaffkom was written when Sendmail was king and Postfix wasn't invented yet. But luckily this works fine even if you don't have sendmail installed on your Sklaffkom server. So please don't touch it for now. 
 
+# Automating incoming email (FreeBSD)
+
+By monitoring ```/var/log/maillog``` you can check if incoming email is recieved and stored properly: 
+
+```
+Aug  4 23:16:36 sklaffkom postfix/smtpd[42950]: connect from my_relayserver[IP-address]
+Aug  4 23:16:36 sklaffkom postfix/smtpd[42950]: 751143722C5: client=my_relayserver[IP-address]
+Aug  4 23:16:36 sklaffkom postfix/cleanup[42952]: 751143722C5: message-id=<F3DC461B-B7E9-4FE4-8D7B-0269FE8A6528@mac.com>
+Aug  4 23:16:36 sklaffkom postfix/smtpd[42950]: disconnect from my_relayserver[IP-address] ehlo=1 mail=1 rcpt=1 data=1 quit=1 commands=5
+Aug  4 23:16:36 sklaffkom postfix/qmgr[859]: 751143722C5: from=<sender_email@mac.com>, size=4590, nrcpt=1 (queue active)
+Aug  4 23:16:36 sklaffkom postfix/local[42953]: 751143722C5: to=<reciever_email@sklaffkom.se>, relay=local, delay=0.05, delays=0.04/0.01/0/0, dsn=2.0.0, status=sent (delivered to mailbox)
+Aug  4 23:16:36 sklaffkom postfix/qmgr[859]: 751143722C5: removed
+```
+
+Sklaffkom does not yet know that email has been received and stored properly. So let's tell it by running a script via ```crontab``` every five minutes or so for each and every user that has a sklaffkom account: 
+
+```
+sudo -u sklaff /usr/local/bin/mailtoss mranderson
+sudo -u sklaff /usr/local/bin/mailtoss mrsmith
+```
+
+It's not pretty, but it works. 
+
 That's it!  
