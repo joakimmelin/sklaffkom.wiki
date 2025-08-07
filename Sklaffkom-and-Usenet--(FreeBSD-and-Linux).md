@@ -92,6 +92,48 @@ You get the idea - each news group need to be imported (or "tossed") by ```newst
 
 Run this every couple of hours or so once your initial run of ```/usr/local/news/bin/./pullnews -k50``` is completed. 
 
+# Enable posting to newsgroups (FreeBSD)
+
+To allow your users to actually post to newsgroups, there are a few things that need tweaking. 
+
+First, check ```/usr/local/news/etc/readers.conf``` so it looks like this: 
+
+```
+auth "localhost" {
+    hosts: "localhost, 127.0.0.1, ::1, stdin"
+    default: "<localhost>"
+}
+
+access "localhost" {
+    users: "<localhost>"
+    newsgroups: "kom.swe.*"
+    access: RPA
+    addcanlockuser: none
+}
+```
+
+Second, edit ```/usr/local/news/etc/inn.conf``` and check that these values make sense: 
+
+```
+# General Settings
+
+domain:                      yourdomain.tld
+#innflags:
+mailcmd:                     /usr/lib/news/bin/innmail
+server:                      yourdomain.tld
+#syntaxchecks:               [ no-laxmid ]
+```
+
+Third, edit ```sklaff.h``` and make sure these values are as follows: 
+
+```
+ /* Allow news postings in news-conferences */
+#define POSTING_OK 
+/* Machine name for news postings */
+#define MACHINE_NAME    "sklaff.dev"
+#define NEWSPRGM        "/usr/local/news/bin/inews -h"
+```
+
 # Monitoring status via http (FreeBSD)
 
 <a href="https://github.com/user-attachments/assets/8e4372cc-235d-46de-ac8a-b9936d23eaf7"><img width="auto" height="450" alt="inn_http_example" src="https://github.com/user-attachments/assets/8e4372cc-235d-46de-ac8a-b9936d23eaf7" /></a>
