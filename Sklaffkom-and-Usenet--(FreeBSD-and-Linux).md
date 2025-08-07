@@ -119,7 +119,7 @@ Second, edit ```/usr/local/news/etc/inn.conf``` and check that these values make
 
 domain:                      yourdomain.tld
 #innflags:
-mailcmd:                     /usr/lib/news/bin/innmail
+mailcmd:                     /usr/local/news/bin/innmail
 server:                      yourdomain.tld
 #syntaxchecks:               [ no-laxmid ]
 ```
