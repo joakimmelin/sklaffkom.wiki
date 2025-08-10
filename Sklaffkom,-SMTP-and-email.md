@@ -2,9 +2,11 @@
 
 Since Sklaffkom is running in a Unix/Linux environment, it's quite easy to get SMTP and email running. At least if you don't take into account the mess that surrounds smtp and email these days with spam, DMARC, SPF, DKIM, sending email to other hosts on the Internet, and so on.  If you do not know what this is, it is **highly suggested you read up on all of this first** because by enabling smtp and email in Sklaffkom means **you are effectively running an internet facing email server**. 
 
-Email in Sklaffkom is ascii only, very much like reading email with Mutt or from the command line in a Unix system. There are no way to view or deal with attached files and HTML email will look like crap. Therefor should email in Sklaffkom be regarded as a novelty at best. 
+Visually, Email in Sklaffkom is very much like reading email with Mutt or from the command line in a Unix system - it's text only.  There are no way to view or deal with attached files and HTML email will look like crap. Therefor should email in Sklaffkom be regarded as a novelty at best.
 
 A very, very cool novelty that, when it works, will bring you back to the days of a better Internet free from junk. 
+
+Please note: Sklaffkom does not offer POP3/IMAP4 access to user mail. If you want to offer that, you have to install and configure the software needed for it. But please don't. 
 
 # Running a "email server" from your home
 
