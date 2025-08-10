@@ -276,4 +276,4 @@ root@sklaffkom:/usr/local/sklaff/etc # sklaffadm conflist
 3:
 7:
 ```
-
+Please note that ```0:``` is the users private mailbox and should NEVER be removed from ```/usr/local/sklaff/etc/stdconfs```. 
