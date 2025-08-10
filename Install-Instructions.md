@@ -165,7 +165,7 @@ sklaff: youremail@domain.tld
 
 Don't forget to run ```newaliases``` and restart Postfix or Sendmail (Postfix is highly recommended and works fine on FreeBSD and is more or less the standard choice in the Linux world these days). 
 
-See also instruction 15 in this list. 
+See also [this guide](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom,-SMTP-and-email) on how to enable internet email in Sklaffkom.
 
 # Sklaffadm
 
