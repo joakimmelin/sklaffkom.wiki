@@ -248,4 +248,32 @@ Then add the service ```mybbs``` in ```/etc/services```:
 
 It is **highly recommended** (this is not an understatement) you put some sort of bot protection in front of Telnet or your server will be swamped with login attempts from bots.  We recommend the excellent [Botcheck](https://github.com/punktniklas/NiKom/tree/master/Extras/Botcheck). 
 
+**21**
+
+If you wish to force your users to become members in certain confereces (i.e conferences that are of general interest and are of interest to all users), this can be done quite easily: 
+
+1. Run ```sklaffadm conflist```. 
+In the list presented, you will see the number of each conference to the absolute left of the list: 
+```
+root@sklaffkom:/usr/local/sklaff/etc # sklaffadm conflist
+
+  Num     Textintervall  Textantal Liv  M|tesnamn
+-------------------------------------------------
+   1       1 -      22      22     10   Sklaffkom
+   2       1 -      10      10     10   M|tespresentationer
+   3       0 -       0       0     10   Presentationer
+   4       0 -       0       0     10   Vafan
+   5       1 -       2       2     10   [lska {lska {lska
+   6       1 -       1       1     10   Hata hata hata
+   7       1 -       5       5     10   Information
+```
+
+2. Edit ```/usr/local/sklaff/etc/stdconfs``` and enter each number of the conferences that will be mandatory.  Example: 
+
+```
+0:
+2:
+3:
+7:
+```
 
