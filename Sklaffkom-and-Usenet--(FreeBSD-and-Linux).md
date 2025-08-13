@@ -155,6 +155,29 @@ location = /nginx_status {
 }
 ```
 
+# Keep conferences under control
+
+If you choose to subscribe to news groups with lots of traffic (comp.mobile.android and comp.os.linux.advocacy, I'm looking at you...) sooner or later you need to start removing older posts.  Due to a bug, the conference list in Sklaffkom will not reflect the total number of posts in a conference. We're working on it. 
+
+Anyway, this is a three-step process.  
+
+1. Find out which conferences you need to prune by running ```sklaffadm conflist```. You will now be presented with a list of your conferences. Make sure to note the number for each conference on the far left side.  
+
+2. Purge old messages by running ```sklaffadm purge <conferencenumber> <number of posts you want to save>```. Example: ```sklaffadm purge 10 1000``` will save the 1000 latest posts in that conference.  
+
+A good idea is to run this every 5-10 days or so if there are news groups that have lots of traffic.  Write a script that you run via crontab to do it for you.  
+
+Example: 
+
+```0 5 */5 * * /bin/sh /etc/sklaffpurge.sh >/dev/null 2>&1``` will run a script called sklaffpurge.sh every five days at 05:00 in the morning.  The script looks like this: 
+
+```
+/usr/local/bin/sklaffadm purge 15 1000
+/usr/local/bin/sklaffadm purge 13 1000
+/usr/local/bin/sklaffadm purge 24 1000
+/usr/local/bin/sklaffadm purge 25 1000
+```
+
 
 # Installing software (Linux)
 
