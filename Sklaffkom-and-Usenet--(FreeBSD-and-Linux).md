@@ -157,7 +157,7 @@ location = /nginx_status {
 
 # Keep conferences under control
 
-If you choose to subscribe to news groups with lots of traffic (comp.mobile.android and comp.os.linux.advocacy, I'm looking at you...) sooner or later you need to start removing older posts.  Due to a bug, the conference list in Sklaffkom will not reflect the total number of posts in a conference. We're working on it. 
+If you choose to subscribe to news groups with lots of traffic (comp.mobile.android and comp.os.linux.advocacy, I'm looking at you...) sooner or later you need to start removing older posts.  Due to a bug, the conference list in Sklaffkom will not reflect the total number of posts in a news conference that has been pruned. [We're working on it](https://github.com/joakimmelin/sklaffkom/issues/44). 
 
 Anyway, this is a three-step process.  
 
