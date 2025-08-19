@@ -13,7 +13,7 @@ Next, you need to edit ```sklaff.h``` and change a few lines:
 ```
 #define NEWS_SPOOL      "/var/spool/news/articles"
 #define NEWS_GROUPS     "/usr/local/news/db/active"
-#define NEWSPRGM        "/usr/bin/inews"
+#define NEWSPRGM        "/usr/local/news/bin/inews --h"
 ```
 
 Compile with ```make```, then run ```make install``` and last but not least copy ```newstoss``` to ```/usr/local/bin```. 
