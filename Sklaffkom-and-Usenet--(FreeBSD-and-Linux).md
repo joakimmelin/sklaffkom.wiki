@@ -130,9 +130,29 @@ Third, edit ```sklaff.h``` and make sure these values are as follows:
  /* Allow news postings in news-conferences */
 #define POSTING_OK 
 /* Machine name for news postings */
-#define MACHINE_NAME    "sklaff.dev"
+#define MACHINE_NAME    "hostname.yourdomain.tld"
 #define NEWSPRGM        "/usr/local/news/bin/inews -h"
 ```
+
+Fourth, make sure Inews can actually post to newsgroups by editing ```/usr/local/news/etc/readers.conf``` : 
+
+```
+auth "localhost" {
+    hosts: "<sklaffkom host IP>, localhost, 127.0.0.1, stdin"
+    default: "<localhost>"
+}
+
+access "localhost" {
+    users: "<localhost>"
+    newsgroups: "*"
+    access: RPA
+    addcanlockuser: none
+}
+```
+
+Yes, you read that right: you need to add the local IP address Sklaffkom host to the auth part of ```/usr/local/news/etc/readers.conf```. 
+This is because when Sklaffkom connects to Inews, it identifies as whatever you have configured in the ```#define MACHINE_NAME``` in ```sklaff.h```. For some reason, Inews does not check ```/etc/hosts``` for anything so adding ```hostname.yourdomain.tld``` there will not do the trick.  Not doing this will result in Sklaffkom not being able to post news items to Inews. 
+
 
 # Monitoring status via http (FreeBSD)
 
