@@ -96,23 +96,7 @@ Run this every couple of hours or so once your initial run of ```/usr/local/news
 
 To allow your users to actually post to newsgroups, there are a few things that need tweaking. 
 
-First, check ```/usr/local/news/etc/readers.conf``` so it looks like this: 
-
-```
-auth "localhost" {
-    hosts: "localhost, 127.0.0.1, ::1, stdin"
-    default: "<localhost>"
-}
-
-access "localhost" {
-    users: "<localhost>"
-    newsgroups: "kom.swe.*"
-    access: RPA
-    addcanlockuser: none
-}
-```
-
-Second, edit ```/usr/local/news/etc/inn.conf``` and check that these values make sense: 
+First, edit ```/usr/local/news/etc/inn.conf``` and check that these values make sense: 
 
 ```
 # General Settings
@@ -120,11 +104,11 @@ Second, edit ```/usr/local/news/etc/inn.conf``` and check that these values make
 domain:                      yourdomain.tld
 #innflags:
 mailcmd:                     /usr/local/news/bin/innmail
-server:                      yourdomain.tld
+server:                      hostname.yourdomain.tld
 #syntaxchecks:               [ no-laxmid ]
 ```
 
-Third, edit ```sklaff.h``` and make sure these values are as follows: 
+Second, edit ```sklaff.h``` and make sure these values are as follows: 
 
 ```
  /* Allow news postings in news-conferences */
@@ -134,7 +118,7 @@ Third, edit ```sklaff.h``` and make sure these values are as follows:
 #define NEWSPRGM        "/usr/local/news/bin/inews -h"
 ```
 
-Fourth, make sure Inews can actually post to newsgroups by editing ```/usr/local/news/etc/readers.conf``` : 
+Third, make sure Inews can actually post to newsgroups by editing ```/usr/local/news/etc/readers.conf``` : 
 
 ```
 auth "localhost" {
