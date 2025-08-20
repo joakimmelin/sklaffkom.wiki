@@ -22,7 +22,7 @@ Edit /usr/local/news/etc/inn.conf and change the following lines:
 
 ```
 organization: "The name of your BBS" 
-pathhost: news.yourdomain.tld  
+pathhost: hostname.yourdomain.tld  
 ovmethod: tradindexed  
 domain: yourdomain.tld 
 artcutoff: 1825
