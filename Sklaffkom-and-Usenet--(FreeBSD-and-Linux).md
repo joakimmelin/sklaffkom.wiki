@@ -16,7 +16,7 @@ Next, you need to edit ```sklaff.h``` and change a few lines:
 #define NEWSPRGM        "/usr/local/news/bin/inews -h"
 ```
 
-Compile with ```make```, then run ```make install``` and last but not least copy ```newstoss``` to ```/usr/local/bin```. 
+Compile with ```make```, then run ```make install```. 
 
 Edit /usr/local/news/etc/inn.conf and change the following lines: 
 
@@ -33,6 +33,14 @@ artcutoff: 1825
 Make sure your configuration is correct by running ```sudo -u news /usr/local/news/bin/./inncheck -av -pedantic```. Unless it screams bloody murder you are good to go. 
 
 Create a missing directory with ```mkdir -p /usr/local/news/db/```. Then run ```/usr/local/news/bin/makehistory```. 
+
+Last, edit ```/etc/rc.conf``` and add this line: 
+
+```
+innd_enable="yes"
+```
+
+This will ensure that innd is started at system boot. 
 
 # Configure news feeds (FreeBSD)
 
@@ -67,7 +75,7 @@ news.blueworldhosting.com
 
 Save the file and exit your editor of choice. Unless you are using [Emacs](https://techrights.org/wp-content/uploads/2019/10/emacs-meme.jpg), then you have to reboot your computer to exit. 
 
-Next step is to start inn. This done by running ```sudo -u news /usr/local/news/bin/rc.news```.  After that, you need to add each news group to your active file for inn. For some reason you can't simply run this command with a complete path so you have to move to the correct directory to do so: ```cd /usr/local/news/bin```. Then run ```sudo -u news ./ctlinnd newgroup <name_of_newsgroup>```. The software will respond with a simple "OK" but there is no error checking here so make sure you enter each news group name correct. 
+Next step is to start innd. This done by running ```service innd onestart```.  After that, you need to add each news group to your active file for inn. For some reason you can't simply run this command with a complete path so you have to move to the correct directory to do so: ```cd /usr/local/news/bin```. Then run ```sudo -u news ./ctlinnd newgroup <name_of_newsgroup>```. The software will respond with a simple "OK" but there is no error checking here so make sure you enter each news group name correct. 
 
 # Downloading news articles (FreeBSD)
 
@@ -184,7 +192,7 @@ Example:
 
 # Fixing issues
 
-1. If you are starting to see ```innd: tradindexed: index inode mismatch for 0966A706EC595C940869491B19845AFF```or similar in ```/var/log/news/errlog``` then don't be alarmed.  Please run this command from ```/usr/local/news/bin```: 
+1. If you are starting to see ```innd: tradindexed: index inode mismatch for 0966A706EC595C940869491B19845AFF``` or similar in ```/var/log/news/errlog``` then don't be alarmed.  Please run this command from ```/usr/local/news/bin```: 
 
 ```sudo -u news ./tdx-util -F```
 
@@ -196,7 +204,7 @@ innd: innbind failed for 0.0.0.0, port 119
 innd: SERVER cant listen on any sockets
 ```
 
-This is due to incorrect permissions set for ```/usr/local/news/bin/innbind```.  To fix it, as root run ```chown root:news innbind``` and then ``chmod u+s innbind```.  
+This is due to incorrect permissions set for ```/usr/local/news/bin/innbind```.  To fix it, as root run ```chown root:news innbind``` and then ``chmod u+s innbind```.  Then restart innd with ```service innd onerestart```. 
 
 # Installing software (Linux)
 
