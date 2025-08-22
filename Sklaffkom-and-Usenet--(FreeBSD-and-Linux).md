@@ -182,6 +182,21 @@ Example:
 /usr/local/bin/sklaffadm purge 25 1000
 ```
 
+# Fixing issues
+
+1. If you are starting to see ```innd: tradindexed: index inode mismatch for 0966A706EC595C940869491B19845AFF```or similar in ```/var/log/news/errlog``` then don't be alarmed.  Please run this command from ```/usr/local/news/bin```: 
+
+```sudo -u news ./tdx-util -F``
+
+2. If you're seeing this, then there is a problem: 
+
+```
+innbind: cannot bind socket for 15,2,0.0.0.0,119: Permission denied
+innd: innbind failed for 0.0.0.0, port 119
+innd: SERVER cant listen on any sockets
+```
+
+This is due to incorrect permissions set for ```/usr/local/news/bin/innbind```.  To fix it, as root run ```chown root:news innbind``` and then ``chmod u+s innbind```.  
 
 # Installing software (Linux)
 
