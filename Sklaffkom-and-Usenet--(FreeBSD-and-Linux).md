@@ -186,7 +186,7 @@ Example:
 
 1. If you are starting to see ```innd: tradindexed: index inode mismatch for 0966A706EC595C940869491B19845AFF```or similar in ```/var/log/news/errlog``` then don't be alarmed.  Please run this command from ```/usr/local/news/bin```: 
 
-```sudo -u news ./tdx-util -F``
+```sudo -u news ./tdx-util -F```
 
 2. If you're seeing this, then there is a problem: 
 
