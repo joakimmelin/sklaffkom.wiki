@@ -145,6 +145,22 @@ access "localhost" {
 Yes, you read that right: you need to add the local IP address Sklaffkom host to the auth part of ```/usr/local/news/etc/readers.conf```. 
 This is because when Sklaffkom connects to Inews, it identifies as whatever you have configured in the ```#define MACHINE_NAME``` in ```sklaff.h```. For some reason, Inews does not check ```/etc/hosts``` for anything so adding ```hostname.yourdomain.tld``` there will not do the trick.  Not doing this will result in Sklaffkom not being able to post news items to Inews. 
 
+# Keep spam from leaving your system
+
+To peer with a usenet provider you often need to install some sort of spam protection to make them happy. 
+
+Install ```cleanfeed``` with the command ```pkg install cleanfeed```.  At this point I'm not sure additional configuration is needed. Gp get statistics, run ```sudo -u news /usr/local/news/bin/ctlinnd mode``` and you will get some sort of output: 
+
+```
+Server running
+Allowing remote connections
+Parameters c 365 i 50 (1) l 1000000 o 1010 t 300 H 2 T 60 X 0 normal specified
+Not reserved
+Readers follow enabled
+Perl filtering enabled
+Perl filter stats: Pass: 4  Reject: 0  Refuse: 0  MD5: 4  PHL: 2  PHN: 4  PHR: 0  FSL: 4
+Python filtering enabled
+```
 
 # Monitoring status via http (FreeBSD)
 
