@@ -6,7 +6,7 @@ Inn is a fine piece of software but also a pig to configure so please follow our
 
 # Installing software (FreeBSD)
 
-As root install inn with command ```pkg install inn-2.7.3```, You also need ```sudo``` so please install that with ```pkg install sudo```. 
+As root install [inn](https://github.com/InterNetNews/inn) with command ```pkg install inn-2.7.3```, You also need ```sudo``` so please install that with ```pkg install sudo```. 
 
 Next, you need to edit ```sklaff.h``` and change a few lines: 
 
