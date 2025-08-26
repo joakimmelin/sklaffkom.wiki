@@ -221,7 +221,7 @@ innd: innbind failed for 0.0.0.0, port 119
 innd: SERVER cant listen on any sockets
 ```
 
-This is due to incorrect permissions set for ```/usr/local/news/bin/innbind```.  To fix it, as root run ```chown root:news innbind``` and then ``chmod u+s innbind```.  Then restart innd with ```service innd onerestart```. 
+This is due to incorrect permissions set for ```/usr/local/news/bin/innbind```.  To fix it, as root run ```chown root:news innbind``` and then ```chmod u+s innbind```.  Then restart innd with ```service innd onerestart```. 
 
 # Installing software (Linux)
 
