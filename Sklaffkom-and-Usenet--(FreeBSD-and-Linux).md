@@ -76,9 +76,8 @@ news.blueworldhosting.com
 
 Save the file and exit your editor of choice. Unless you are using [Emacs](https://techrights.org/wp-content/uploads/2019/10/emacs-meme.jpg), then you have to reboot your computer to exit. 
 
----
-Please note: ```/root/pullnews.marks``` is primarily used for the initial sync of older Usernet posts. If you are serious about running Usenet on your Sklaffkom server you should consider peering with a proper usenet provider. [Wolfgang over at Eternal-september has good info on how to setup inn for peering](https://www.eternal-september.org/index.php?showpage=peering) but make sure to contact him to get it properly setup. 
----
+
+>Please note: ```/root/pullnews.marks``` is primarily used for the initial sync of older Usernet posts. If you are serious about running Usenet on your Sklaffkom server you should consider peering with a proper usenet provider. [Wolfgang over at Eternal-september has good info on how to setup inn for peering](https://www.eternal-september.org/index.php?showpage=peering) but make sure to contact him to get it properly setup. 
 
 Next step is to start innd. This done by running ```service innd onestart```.  After that, you need to add each news group to your active file for inn. For some reason you can't simply run this command with a complete path so you have to move to the correct directory to do so: ```cd /usr/local/news/bin```. Then run ```sudo -u news ./ctlinnd newgroup <name_of_newsgroup>```. The software will respond with a simple "OK" but there is no error checking here so make sure you enter each news group name correct. 
 
