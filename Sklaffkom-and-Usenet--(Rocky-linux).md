@@ -4,6 +4,8 @@ WORK IN PROGRESS
 
 Since Inn as of Rocky Linyx 10 is no longer part of any official repos we have to install it manually. Please note you probably should disable SELinux on your system for Inn to work without issues. You can probably get it to work properly with SELinux if you can figure out how the goddamn thing works.  You also have to allow incoming and outgoing traffic for tcp/119 (nntp) and tcp/563 (nntps). 
 
+Please note: this is written from partial notes and memory after working on this for about eight hours straight. Some things may not work but I hope it will help somene crazy enough to install a nntp server in 2026. 
+
 Install required repos: 
 ```
 sudo dnf install -y dnf-plugins-core
@@ -134,5 +136,48 @@ WantedBy=multi-user.target
 ```
 
 Save as ```inn.service``` in ```/etc/systemd/system```. Read the new file with ```systemctl daemon-reload``` and then start the service with ```systemctl start inn```. 
- 
+
+Create a bunch of directories needed: 
+```
+sudo mkdir -p /var/lib/news
+sudo mkdir -p /var/spool/news
+sudo mkdir -p /var/spool/news/overview
+sudo mkdir -p /var/log/news
+sudo mkdir -p /run/news
+sudo chown -R news:news /var/lib/news
+sudo chown -R news:news /var/spool/news
+sudo chown -R news:news /var/log/news
+sudo chown -R news:news /run/news
+```
+
+Create databases needed: 
+
+```
+cd /var/lib/news
+
+sudo -u news /usr/bin/makedbz -i
+```
+
+Create newsgroups needed and build a minimal database: 
+
+```
+cd /var/lib/news
+
+sudo -u news touch history active newsgroups
+sudo -u news sh -c 'echo "control 0000000001 0000000001 y" > active'
+sudo -u news sh -c 'echo "control.cancel 0000000001 0000000001 n" >> active'
+sudo -u news sh -c 'echo "junk 0000000001 0000000001 y" >> active'
+```
+
+Make sure ownership is correct: 
+```
+sudo chown news:news /var/lib/news/active
+```
+
+Fix the tradspool directory: 
+```
+sudo -u news touch /var/spool/news/tradspool.map 
+```
+
+
 ``` ```
