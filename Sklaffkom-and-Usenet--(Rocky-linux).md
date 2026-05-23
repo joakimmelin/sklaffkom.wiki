@@ -59,6 +59,8 @@ Install Inn:
 ```
 sudo make install
 ```
+The compiler may complain about ```libinn.so.9``` not being found. Just run ```sudo ldconfig``` and it should work fine. Re-run ```sudo main install``` again. 
+
 Create ```news``` user and the required directories: 
 ```
 sudo useradd -r -s /sbin/nologin news
@@ -91,6 +93,14 @@ pathspool:                   /var/spool/news
 pathoverview:                /var/spool/news/overview
 pathnews:                    /var/spool/news
 ```
+You need to modify sklaff.h and change the following lines to the paths shown here (unless you are using some other path, then you're on your own. :) )
+```
+#define NEWS_SPOOL      "/var/spool/articles"
+#define NEWS_GROUPS     "/var/lib/news/active"
+```
+Recompile and install the new Sklaffkom binary as usual. 
+
+
 Initialize Inn: 
 ```
 sudo su - news
