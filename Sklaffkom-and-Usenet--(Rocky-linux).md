@@ -41,7 +41,7 @@ Enable CRD:
 sudo dnf config-manager --set-enabled crb
 ```
 
-Download latest version from ```https://ftp.isc.org/isc/inn/```
+Download latest version from ```[https://ftp.isc.org/isc/inn/](https://ftp.isc.org/isc/inn/)```
 Unpack somewhere sensible (like ```/usr/local/src```)
 
 ## Configure and compile
