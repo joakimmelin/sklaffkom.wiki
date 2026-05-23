@@ -187,5 +187,57 @@ sudo chown news:news /var/lib/news/active
 sudo -u news touch /var/spool/news/tradspool.map 
 ```
 
+## Allow access to Inn
+
+After this you will need to edit files like /etc/news/readers.conf to allow anyone to actually connect to your system. This is one example where localhost, the entire 10.0.2.0/24 subnet and a remote IP can connect to Inn. Please make sure you read up on how this file works since you will expose Inn to the entire Internet: 
+ 
+```
+### --------------------------------------------------
+### Localhost (full access)
+### --------------------------------------------------
+
+auth "localhost" {
+    hosts: "localhost, 127.0.0.1, ::1"
+    default: "<LOCAL>"
+}
+
+access "localhost" {
+    users: "<LOCAL>"
+    newsgroups: "*"
+    access: RPA
+}
+
+### --------------------------------------------------
+### LAN network 10.0.2.0/24 (full access)
+### --------------------------------------------------
+
+auth "lan" {
+    hosts: "10.0.2.*"
+    default: "<LAN>"
+}
+
+access "lan" {
+    users: "<LAN>"
+    newsgroups: "*"
+    access: RPA
+}
+
+### --------------------------------------------------
+### Trusted remote peer (full access)
+### 172.234.120.199
+### --------------------------------------------------
+
+auth "peer-172" {
+    hosts: "172.234.120.199"
+    default: "<PEER>"
+}
+
+access "peer-172" {
+    users: "<PEER>"
+    newsgroups: "*"
+    access: RPA
+} 
+```
+
 
 ``` ```
