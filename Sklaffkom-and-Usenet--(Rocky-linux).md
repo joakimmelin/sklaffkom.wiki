@@ -25,4 +25,9 @@ RestartSec=5
 LimitNOFILE=65536
 
 [Install]
+WantedBy=multi-user.target
 ```
+
+Save as ```inn.service``` in ```/etc/systemd/system```. Read the new file with ```systemctl daemon-reload``` and then start the service with ```systemctl start inn```. 
+ 
+``` ```
