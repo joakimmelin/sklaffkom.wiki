@@ -1,3 +1,5 @@
+WORK IN PROGRESS
+
 # Installing software (Rocky Linux 10)
 
 Download https://ftp.isc.org/isc/inn/
