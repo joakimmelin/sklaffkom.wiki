@@ -1,6 +1,6 @@
 WORK IN PROGRESS
 
-# Installing software (Rocky Linux 10)
+# Installing Inn (Rocky Linux 10)
 
 Since Inn as of Rocky Linyx 10 is no longer part of any official repos we have to install it manually. Please note you probably should disable SELinux on your system for Inn to work without issues. You can probably get it to work properly with SELinux if you can figure out how the goddamn thing works.  You also have to allow incoming and outgoing traffic for tcp/119 (nntp) and tcp/563 (nntps). 
 
