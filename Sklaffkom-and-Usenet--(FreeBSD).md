@@ -227,15 +227,6 @@ innd: SERVER cant listen on any sockets
 
 This is due to incorrect permissions set for ```/usr/local/news/bin/innbind```.  To fix it, as root run ```chown root:news innbind``` and then ```chmod u+s innbind```.  Then restart innd with ```service innd onerestart```. 
 
-# Installing software (Rocky Linux 10)
-
-Download 
-compile
-install perl modules: dnf install -y perl-CPAN dnf install -y perl perl-Encode perl-Storable perl-IO-Socket-INET6 perl-MIME-tools
-
-
-
-
 
 
 
