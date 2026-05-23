@@ -4,7 +4,7 @@ WORK IN PROGRESS
 
 Since Inn as of Rocky Linyx 10 is no longer part of any official repos we have to install it manually. Please note you probably should disable SELinux on your system for Inn to work without issues. You can probably get it to work properly with SELinux if you can figure out how the goddamn thing works.  You also have to allow incoming and outgoing traffic for tcp/119 (nntp) and tcp/563 (nntps). 
 
-Please note: this is written from partial notes and memory after working on this for about eight hours straight. Some things may not work but I hope it will help somene crazy enough to install a nntp server in 2026. 
+Please note: this is written from partial notes and memory after working on this for about eight hours straight. Some things may not work but I hope it will help someone crazy enough to install a nntp server in 2026. 
 
 ## Install required repos: 
 ```
