@@ -6,7 +6,7 @@ Since Inn as of Rocky Linyx 10 is no longer part of any official repos we have t
 
 Please note: this is written from partial notes and memory after working on this for about eight hours straight. Some things may not work but I hope it will help somene crazy enough to install a nntp server in 2026. 
 
-Install required repos: 
+## Install required repos: 
 ```
 sudo dnf install -y dnf-plugins-core
 sudo dnf config-manager --set-enabled crb
@@ -44,7 +44,7 @@ sudo dnf config-manager --set-enabled crb
 Download latest version from ```https://ftp.isc.org/isc/inn/```
 Unpack somewhere sensible (like ```/usr/local/src```)
 
-#Configure and compile
+## Configure and compile
 
 ```
 ./configure \
@@ -71,7 +71,7 @@ sudo mkdir -p /var/log/news
 sudo chown -R news:news /var/spool/news
 sudo chown -R news:news /var/log/news
 ```
-#Configure Inn
+## Configure Inn
 
 Edit ```/etc/news/inn.conf``` and change the following lines 
 ```
@@ -95,6 +95,9 @@ pathspool:                   /var/spool/news
 pathoverview:                /var/spool/news/overview
 pathnews:                    /var/spool/news
 ```
+
+## Configure Sklaffkom
+
 You need to modify sklaff.h and change the following lines to the paths shown here (unless you are using some other path, then you're on your own. :) )
 ```
 #define NEWS_SPOOL      "/var/spool/articles"
@@ -103,7 +106,8 @@ You need to modify sklaff.h and change the following lines to the paths shown he
 Recompile and install the new Sklaffkom binary as usual. 
 
 
-Initialize Inn: 
+## Initialize Inn 
+
 ```
 sudo su - news
 
@@ -112,7 +116,8 @@ sudo su - news
 ```
 
 
-#Systemd control file: 
+## Systemd control file 
+
 ```
 [Unit]
 Description=INN2 Usenet News Server
@@ -137,7 +142,8 @@ WantedBy=multi-user.target
 
 Save as ```inn.service``` in ```/etc/systemd/system```. Read the new file with ```systemctl daemon-reload``` and then start the service with ```systemctl start inn```. 
 
-Create a bunch of directories needed: 
+## Create a bunch of directories needed
+
 ```
 sudo mkdir -p /var/lib/news
 sudo mkdir -p /var/spool/news
@@ -150,7 +156,7 @@ sudo chown -R news:news /var/log/news
 sudo chown -R news:news /run/news
 ```
 
-Create databases needed: 
+## Create databases needed
 
 ```
 cd /var/lib/news
@@ -158,7 +164,7 @@ cd /var/lib/news
 sudo -u news /usr/bin/makedbz -i
 ```
 
-Create newsgroups needed and build a minimal database: 
+## Create newsgroups needed and build a minimal database 
 
 ```
 cd /var/lib/news
@@ -169,12 +175,14 @@ sudo -u news sh -c 'echo "control.cancel 0000000001 0000000001 n" >> active'
 sudo -u news sh -c 'echo "junk 0000000001 0000000001 y" >> active'
 ```
 
-Make sure ownership is correct: 
+## Make sure ownership is correct
+
 ```
 sudo chown news:news /var/lib/news/active
 ```
 
-Fix the tradspool directory: 
+## Fix the tradspool directory
+
 ```
 sudo -u news touch /var/spool/news/tradspool.map 
 ```
