@@ -83,7 +83,11 @@ If you dig around some more in ```sklaff.h``` you may notice this line:
 
 Sklaffkom was written when Sendmail was king and Postfix wasn't invented yet. But luckily this works fine even if you don't have sendmail installed on your Sklaffkom server. So please don't touch it for now. 
 
-# Automating incoming email (FreeBSD)
+# MTA (Linux)
+
+To be documented. 
+
+# Automating import of incoming email
 
 By monitoring ```/var/log/maillog``` you can check if incoming email is recieved and stored properly: 
 
