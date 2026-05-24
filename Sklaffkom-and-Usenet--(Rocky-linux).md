@@ -252,9 +252,10 @@ The unwanted newsgroup is a newsgroup your server does not accept because you ha
 
 ## Status page via http
 
-Inn produces a html page with current stats which may be of interest. Change where this page is written by altering this setting in ``ìnn.conf```: 
+Inn produces a html page with current stats which may be of interest. Change where this page is written by altering this setting in 
+```ìnn.conf```: 
 
 ```
 pathhttp:                    /usr/http
 ```
-Just change ``ùsr/http``` to what works for your system. Make sure Inn can write to this directory, which can be the root directory for your web server software which also needs to be installed. Any web server software (Apache HTTPD, Nginx, etc) works fine. 
+Just change ```/usr/http``` to what works for your system. Make sure Inn can write to this directory, which can be the root directory for your web server software which also needs to be installed. Any web server software (Apache HTTPD, Nginx, etc) works fine. 
