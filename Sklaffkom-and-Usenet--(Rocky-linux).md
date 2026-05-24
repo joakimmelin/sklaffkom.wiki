@@ -238,6 +238,14 @@ access "peer-172" {
     access: RPA
 } 
 ```
+##Advice
 
+Let's not kid ourselves - Usenet and Newsgroups are more or less dead. Most of them anyway. But there is still action in some of them. But how do you know which?   You can, of course, browse the newsgroups available at the Eternal-September website and check which newsgroups that has the most articles available, but they can be several years old.  Once you have a working feed with your feed supplier, you can check one of the Inn logs and see what Newsgroups that the feed offers: 
 
-``` ```
+```tail -f /var/log/news/errlog | grep Unwanted```
+
+The logs will show lines like this: 
+
+```feeder.eternal-september.org <JchJjZg8WvEqFAzy@perry.uk> 439 Unwanted newsgroup "uk.railway"```
+
+The unwanted newsgroup is a newsgroup your server does not accept because you haven't created it on your server yet.  This is simply done by entering ```ctlinnd newgroup <name of newsgroup>```. 
