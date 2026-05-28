@@ -24,7 +24,6 @@ Modify ```sklaff.h``` to make sure the path to Frotz is correct:
 
 ```
 #define FROTZ_BIN       "/usr/local/bin/frotz" 
-
 ```
 
 Download the Zork executables [here](https://github.com/joakimmelin/sklaffkom/tree/master/extprogs/infocom). Installed in the path specified in ```sklaff.h```. 
