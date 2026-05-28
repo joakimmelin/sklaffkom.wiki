@@ -6,4 +6,5 @@ Welcome to the Sklaffkom wiki!
 [Sklaffkom and Usenet - Rocky Linux](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom-and-Usenet--(rocky-linux))\
 [Sklaffkom, SMTP and email - FreeBSD](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom,-SMTP-and-email)\
 [SWnet](https://github.com/joakimmelin/sklaffkom/wiki/Swnet)\
-[Connect analogue modems to Sklaffkom](https://github.com/joakimmelin/sklaffkom/wiki/Connect-analogue-modem-to-Sklaffkom)
+[Connect analogue modems to Sklaffkom](https://github.com/joakimmelin/sklaffkom/wiki/Connect-analogue-modem-to-Sklaffkom)\
+[Frotz and Zork (Linux)](https://github.com/joakimmelin/sklaffkom/wiki/Frotz-and-Zork-(Linux))
