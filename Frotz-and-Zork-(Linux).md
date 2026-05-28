@@ -24,7 +24,6 @@ Modify ```sklaff.h``` to make sure the path to Frotz is correct:
 
 ```
 #define FROTZ_BIN       "/usr/local/bin/frotz" 
-f.h``` to make sure the path to Frotz is correct: 
 
 ```
 
