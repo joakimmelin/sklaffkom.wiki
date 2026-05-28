@@ -1,3 +1,5 @@
+(These instructions will probably work fine with FreeBSD 14 and above with a few modifications.)
+
 # Install in Ubuntu
 
 Do this: 
@@ -26,4 +28,4 @@ Modify ```sklaff.h``` to make sure the path to Frotz is correct:
 #define FROTZ_BIN       "/usr/local/bin/frotz" 
 ```
 
-Download the Zork executables [here](https://github.com/joakimmelin/sklaffkom/tree/master/extprogs/infocom). Installed in the path specified in ```sklaff.h```. 
+Download the Zork executables [here](https://github.com/joakimmelin/sklaffkom/tree/master/extprogs/infocom). Installed in the path specified in ```sklaff.h```. As standard this is ```/doors/frotz```. Please give this directory generous permissions (0755 or above) and change the owner to sklaff:sklaff with ```chown -R sklaff:sklaff /doors```. 
