@@ -1,4 +1,4 @@
-(These instructions will probably work fine with FreeBSD 14 and above with a few modifications.)
+(These instructions will probably work fine with FreeBSD 14 and above with a few modifications. The code for Frotz will compile fine under FreeBSD 14.)
 
 # Install in Ubuntu
 
