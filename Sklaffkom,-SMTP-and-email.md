@@ -85,7 +85,22 @@ Sklaffkom was written when Sendmail was king and Postfix wasn't invented yet. Bu
 
 # MTA (Linux)
 
-To be documented. 
+The procedure is pretty much the same as in FreeBSD.  In Rocky Linux 10, these changes needs to be done in ```/etc/postfix/main.cf```: 
+
+```
+postconf -e 'alias_maps=lmdb:/etc/aliases'
+postconf -e 'alias_database=lmdb:/etc/aliases'
+```
+
+Run ```postalias lmdb:/etc/aliases```. 
+
+Then, check ```sklaff.h``` for the following lines and make sure they look like this: 
+
+```
+#define MAIL_LIB        "/var/mail"
+```
+
+To import incoming email to Sklaffkom, just run ```mailtoss <username>``` every five minutes or so. See below for more information. 
 
 # Automating import of incoming email
 
