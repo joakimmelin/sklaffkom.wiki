@@ -14,7 +14,9 @@ Binkd supports Linux, it's well tested and solid as a rock. So we'll go with Bin
 
 ### Compile Binkd on Rocky Linux 
 
-If you are one of the unfortunate souls who have decided that sleeping with dictators and selling your soul to evil corporations, in other words using Ubuntu Linux, then you can simply install Binkd from the regular apt repo. If you however value stability, order and thinks long beards are a good thing, then you can use Rocky Linux and you have to compile the damn thing yourself. 
+If you are one of the unfortunate souls who thinks using Ubuntu Linux is a good idea, then you can simply install Binkd from the regular apt repo. 
+
+If you however value stability, order, stability and thinks long beards are a good thing, then you can use Rocky Linux 10 and you have to compile the damn thing yourself. 
 
 This is however not very hard. 
 
