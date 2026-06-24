@@ -153,9 +153,9 @@ AREAFIXREMOVE
 ADDTID
 ALLOWRESCAN
 GROUPNAME A Default
-PACKER LHA "lha a %a %f" "lha x -m -M %a #?.pkt" ??-lh?-
-PACKER LZH "lha -0 a %a %f" "lha x -m -M %a #?.pkt" ??-lh?-
-PACKER ZIP "zip %a %f" "unzip -j %a" PK
+PACKER LHA "/usr/local/bin/lha a %a %f" "lha x -m -M %a #?.pkt" ??-lh?-
+PACKER LZH "/usr/local/bin/lha -0 a %a %f" "lha x -m -M %a #?.pkt" ??-lh?-
+PACKER ZIP "/usr/bin/zip %a %f" "/usr/bin/unzip -j %a" PK
 AKA YOUR-NODE-NUMBER
 DOMAIN "Fsxnet"
 NODE YOUR-HUB-NODE-NUMBER "" "" PACKNETMAIL AUTOADD CRASH
