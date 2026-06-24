@@ -259,3 +259,13 @@ Inn produces a html page with current stats which may be of interest. Change whe
 pathhttp:                    /usr/http
 ```
 Just change ```/usr/http``` to what works for your system. Make sure Inn can write to this directory, which can be the root directory for your web server software which also needs to be installed. Any web server software (Apache HTTPD, Nginx, etc) works fine. 
+
+## Automate import of new Usenet articles
+
+Create a script and put something like this in it: 
+
+```
+/usr/bin/sudo -u sklaff /usr/local/bin/newstoss alt.2600
+```
+Create a new line for each Usenet group you want to import to Sklaffkom. Run the script every five minutes or so. 
+
