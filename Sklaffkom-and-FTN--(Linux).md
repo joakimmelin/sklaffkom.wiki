@@ -14,6 +14,8 @@ Binkd supports Linux, it's well tested and solid as a rock. So we'll go with Bin
 
 You also require a "Tosser" - this is a piece of software that takes the incoming message packages recieved by Binkd, sorts them and puts them in the right directory and also collects outgoing messages and puts them in the correct directory for Binkd to send out to the world. Any sane person will use Crashmail, and so will we. Please note that Sklaffkom does not support the otherwise excellent JAM message database - we can only deal with files in the plain old .MSG format so any tosser that does not support that will not work. 
 
+Last but not least, you need software to unpack and pack the message packages. Some FTN networks still require this, some don't. This is a legacy thing from when these transfers was made via POTS and phone calls was expensive.  Zip and Unzip are readily available in most Linux distributions, Lharc is not.  More on compiling Lharc in the end of this guide. 
+
 ### Compile Binkd on Rocky Linux 
 
 If you are one of the unfortunate souls who thinks using Ubuntu Linux is a good idea, then you can simply install Binkd from the regular apt repo. 
@@ -260,5 +262,18 @@ A complete crontab file will look something like this:
 
 Since we are executing Crashmails tossing of new incoming packages this does not need to be run via Crontab. 
 
+### Compiling additional software
 
-Then insert this line 
+Lharc (or "Lhasa") on Rocky Linux 10:
+```
+sudo dnf groupinstall "Development Tools"
+sudo dnf install autoconf automake libtool
+
+git clone https://github.com/fragglet/lhasa.git
+cd lhasa
+
+autoreconf -fi
+./configure
+make
+make install
+```
