@@ -28,7 +28,7 @@ Go into the Binkd directory and copy the correct config files for the Unix like 
 
 Create a directory for the Binkd configuration file. I recommend ```/etc/binkd```. Copy ```/usr/local/etc/binkd.conf-dist``` to ```/etc/binkd/bind.conf```. Create a directory structure for incoming and outgoing messages - we recommend putting this in ```/ftn```. Check ```/etc/binkd.conf``` for all directories required and check and double check you have removed the ```~``` from each path in ```/etc/binkd.conf```. 
 
-### systemd file for Binkd (nicked from Ubuntu - modify accordingly)
+### systemd file for Binkd (nicked from Ubuntu and modified to work with Rocky Linux 10.)
 
 ```
 [Unit]
@@ -38,10 +38,10 @@ After=network.target
 
 [Service]
 Restart=on-failure
-ExecStart=/usr/sbin/binkd /etc/binkd/binkd.cfg -q -C
+ExecStart=/usr/local/sbin/binkd /etc/binkd/binkd.cfg -q -C
 ExecReload=/bin/kill -HUP $MAINPID
-User=ftn
-Group=ftn
+User=root
+Group=root
 
 [Install]
 WantedBy=multi-user.target
