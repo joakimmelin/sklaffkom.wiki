@@ -95,7 +95,6 @@ In Sklaffkom, create a new conference ("möte" in Swedish) and name it *exactly*
 
 Naturally, you want to automate the import of news articles to Sklaffkom.  Create a script that looks something like this: 
 ```
-/usr/local/news/bin/./pullnews -k50
 sudo -u sklaff /usr/local/bin/newstoss comp.bbs.misc
 sudo -u sklaff /usr/local/bin/newstoss alt.2600
 ```
