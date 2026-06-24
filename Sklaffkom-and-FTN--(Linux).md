@@ -12,7 +12,7 @@ You need some more software to get this working. The first thing you need to fig
 
 Binkd supports Linux, it's well tested and solid as a rock. So we'll go with Binkd. Hell, Binkd is ported to everything from AmigaOS and OS/2 to Windows NT and onwards. 
 
-You also require a "Tosser" - this is a piece of software that takes the incoming message packages recieved by Binkd, sorts them and puts them in the right directory and also collects outgoing messages and puts them in the correct directory for Binkd to send out to the world. Any sane person will use Crashmail, and so will we. 
+You also require a "Tosser" - this is a piece of software that takes the incoming message packages recieved by Binkd, sorts them and puts them in the right directory and also collects outgoing messages and puts them in the correct directory for Binkd to send out to the world. Any sane person will use Crashmail, and so will we. Please note that Sklaffkom does not support the otherwise excellent JAM message database - we can only deal with files in the plain old .MSG format so any tosser that does not support that will not work. 
 
 ### Compile Binkd on Rocky Linux 
 
@@ -26,7 +26,7 @@ Start by cloning the Binkd repo by running ```git clone https://github.com/pgul/
 
 Go into the Binkd directory and copy the correct config files for the Unix like operating systems by entering ```cp mkfls/unix/* .```.  Then run ```./configure``` and unless you have messed up something in your Sklaffkom system, this stage will pass without any drama.  Then run ```make``` and check for any errors, again - this should run without any drama - maybe a warning or two but you can probably ignore them for now. Then run ```make install```. 
 
-### Configure Binkd
+## Configure Binkd
 
 Create a directory for the Binkd configuration file. I recommend ```/etc/binkd```. Copy ```/usr/local/etc/binkd.conf-dist``` to ```/etc/binkd/bind.conf```. Create a directory structure for incoming and outgoing messages - we recommend putting this in ```/ftn```. Check ```/etc/binkd.conf``` for all directories required and check and double check you have removed the ```~``` from each path in ```/etc/binkd.conf```. 
 
@@ -597,7 +597,7 @@ You also need to make sure Crashmail scans for outgoing packages regurarely by p
 
 ```*/5 * * * * sh /usr/bin/crashmail scan settings /etc/binkd/crashmail.prefs >/dev/null 2>&1```
 
-More on configuring Crashmail later. 
+More on configuring Crashmail later in this guide. 
 
 ### systemd file for Binkd. Modify for your system if needed. 
 
@@ -617,7 +617,7 @@ Group=root
 [Install]
 WantedBy=multi-user.target
 ```
-### Install and compile Crashmail
+## Install and compile Crashmail
 
 Crashmail was written in ye olden times by Johan Billing for the Amiga. Later it was ported to Linux and sometimes goes under the name "Crashmail II".  If you are using Ubuntu Crashmail II will probably still be available in the official Ubuntu repo (at least that was the case in Ubuntu 22.04.5 LTS).  If you are using some other Linux distribution (i.e any RHEL derivate) then you need to compile Crashmail-. 
 
@@ -809,3 +809,43 @@ EXPORT YOUR-HUB-NODE-NUMBER
 AREA "FSX_ADS" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_ads LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 ```
+
+## Configure Sklaffkom for FTN-based networks
+
+Make sure you have downloaded the latest code for Sklaffkom from [this repo](https://github.com/joakimmelin/sklaffkom). 
+
+Edit ```sklaff.h``` accordingly and take note of this line: 
+```
+#define FTN_SPOOL   "/etc/ftn/echomail"
+```
+Change this path to wherever you intend to store the FTN message files.  As you may note in our ```crashmail.prefs``` example above, we store each FTN based conferance in ```/ftn/echomail/conferance_name``` and these two settings are therefor connected and must both be correct. 
+
+After you have compiled and installed the new version of Sklaffkom (make sure to copy the updated ```help.swe``` and ```help.eng``` directories to ```/usr/local/sklaff/etc``` or wherever you have installed Sklaffkom) it's time to get some more stuff done. 
+
+Create these directories and make sure the sklaff user owns them: 
+```
+sudo mkdir -p /usr/local/sklaff/ftnqueue/tmp
+sudo mkdir -p /usr/local/sklaff/ftnqueue/pending
+sudo chown -R sklaff /usr/local/sklaff/ftnqueue
+sudo chmod -R og-rwx /usr/local/sklaff/ftnqueue
+```
+
+Insert these lines in your crontab file: 
+```
+*/5 * * * * /usr/local/bin/ftnqueue-runner >/dev/null 2>&1
+*/5 * * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
+```
+A complete crontab file will look something like this: 
+```
+*/5 * * * * sh /etc/newstoss.sh >/dev/null 2>&1
+*/5 * * * * sh /etc/mailtoss.sh >/dev/null 2>&1
+*/5 * * * * sh /usr/local/bin/ftnqueue-runner > /dev/null 2>&1
+*/5 * * * * sh /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
+*/5 * * * * sh /usr/bin/crashmail scan settings /etc/binkd/crashmail.prefs >/dev/null 2>&1
+```
+[/etc/newstoss.sh](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom-and-Usenet--(Rocky-linux)#automate-import-of-new-usenet-articles) and [/etc/mailtoss.sh](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom,-SMTP-and-email#automating-import-of-incoming-email) are two scripts that we run to import Usenet news and incoming email to each user. 
+
+Since we are executing Crashmails tossing of new incoming packages this does not need to be run via Crontab. 
+
+
+Then insert this line 
