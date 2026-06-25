@@ -172,60 +172,55 @@ ROUTE 21:*/*.* YOUR-HUB-NODE-NUMBER YOUR-NODE-NUMBER
 
 NETMAIL "NETMAIL_FSX" 21:2/130.0 MSG /ftn/netmailfsx LATIN-1 DEFAULT
 
-AREA "FSX_GEN" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_gen LATIN-1 DEFAULT
-EXPORT YOUR-HUB-NODE-NUMBER
-KEEPDAYS 3
-
-AREA "FSX_DAT" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_dat LATIN-1 DEFAULT
-EXPORT YOUR-HUB-NODE-NUMBER
-KEEPDAYS 3
-
-AREA "FSX_MAG" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_mag LATIN-1 DEFAULT
+AREA "FSX_GEN" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_GEN LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_NET" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_net LATIN-1 DEFAULT
+AREA "FSX_DAT" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_DAT LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_BOT" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_bot LATIN-1 DEFAULT
-EXPORT YOUR-HUB-NODE-NUMBER
-KEEPDAYS 3
-
-AREA "FSX_GAMING" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_gaming LATIN-1 DEFAULT
+AREA "FSX_MAG" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_MAG LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_VIDEO" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_video LATIN-1 DEFAULT
+AREA "FSX_NET" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_NET LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_RETRO" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_retro LATIN-1 DEFAULT
-EXPORT YOUR-HUB-NODE-NUMBER
-KEEPDAYS 3
-
-AREA "FSX_BBS" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_bbs LATIN-1 DEFAULT
-EXPORT YOUR-HUB-NODE-NUMBER
-KEEPDAYS 3
-
-AREA "FSX_MUSIC" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_music LATIN-1 DEFAULT
+AREA "FSX_BOT" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_NET LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_MYS" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_mys LATIN-1 DEFAULT
-EXPORT YOUR-HUB-NODE-NUMBER
-KEEPDAYS 3
-
-AREA "FSX_HAM" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_ham LATIN-1 DEFAULT
+AREA "FSX_GAMING" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_GAMING LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_ENG" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_eng LATIN-1 DEFAULT
+AREA "FSX_VIDEO" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_VIDEO LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_CRY" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_cry LATIN-1 DEFAULT
+AREA "FSX_RETRO" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_RETRO LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_TST" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_tst LATIN-1 DEFAULT
+AREA "FSX_BBS" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_BBS LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 
-AREA "FSX_ADS" YOUR-NODE-NUMBER MSG /ftn/echomail/fsx_ads LATIN-1 DEFAULT
+AREA "FSX_MUSIC" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_MUSIC LATIN-1 DEFAULT
+EXPORT YOUR-HUB-NODE-NUMBER
+
+AREA "FSX_MYS" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_MYS LATIN-1 DEFAULT
+EXPORT YOUR-HUB-NODE-NUMBER
+
+AREA "FSX_HAM" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_HAM LATIN-1 DEFAULT
+EXPORT YOUR-HUB-NODE-NUMBER
+
+AREA "FSX_ENG" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_ENG LATIN-1 DEFAULT
+EXPORT YOUR-HUB-NODE-NUMBER
+
+AREA "FSX_CRY" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_CRY LATIN-1 DEFAULT
+EXPORT YOUR-HUB-NODE-NUMBER
+
+AREA "FSX_TST" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_TST LATIN-1 DEFAULT
+EXPORT YOUR-HUB-NODE-NUMBER
+
+AREA "FSX_ADS" YOUR-NODE-NUMBER MSG /ftn/echomail/FSX_ADS LATIN-1 DEFAULT
 EXPORT YOUR-HUB-NODE-NUMBER
 ```
+Note that the directory for each echo (example: ```/ftn/echomail/FSX_ADS```) needs to named exactly like the echo is named for Sklaffkom to be able to import any messages. More on that later. 
 
 ## Configure Sklaffkom for FTN-based networks
 
@@ -263,6 +258,10 @@ A complete crontab file will look something like this:
 [/etc/newstoss.sh](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom-and-Usenet--(Rocky-linux)#automate-import-of-new-usenet-articles) and [/etc/mailtoss.sh](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom,-SMTP-and-email#automating-import-of-incoming-email) are two scripts that we run to import Usenet news and incoming email to each user. 
 
 Since we are executing Crashmails tossing of new incoming packages this does not need to be run via Crontab. 
+
+## Create a FTN meeting in Sklaffkom
+
+Create a new meeting as usual and select FTN as the meeting type. Make sure you name the meeting exactly like it's named in the network you participate in. Example: If the echo is named ```FSX_GEN```, you need to name the meeting ```FSX_GEN``` and this name need to match the name of the directory you configured in Crashmail. 
 
 ### Compiling additional software
 
