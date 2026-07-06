@@ -244,16 +244,17 @@ sudo chmod -R og-rwx /usr/local/sklaff/ftnqueue
 
 Insert these lines in your crontab file: 
 ```
-*/5 * * * * /usr/local/bin/ftnqueue-runner >/dev/null 2>&1
-*/5 * * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
+5 * * * * /usr/local/bin/ftnqueue-runner >/dev/null 2>&1
+5 * * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
 ```
 A complete crontab file will look something like this: 
 ```
-*/5 * * * * sh /etc/newstoss.sh >/dev/null 2>&1
-*/5 * * * * sh /etc/mailtoss.sh >/dev/null 2>&1
-*/5 * * * * sh /usr/local/bin/ftnqueue-runner > /dev/null 2>&1
-*/5 * * * * sh /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
-*/5 * * * * sh /usr/bin/crashmail scan settings /etc/binkd/crashmail.prefs >/dev/null 2>&1
+5 * * * * /etc/newstoss.sh >/dev/null 2>&1
+5 * * * * /etc/mailtoss.sh >/dev/null 2>&1
+5 * * * * /usr/local/bin/ftnqueue-runner > /dev/null 2>&1
+5 * * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
+5 * * * * /usr/local/bin/crashmail scan settings /etc/binkd/crashmail.prefs >/dev/null 2>&1
+
 ```
 [/etc/newstoss.sh](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom-and-Usenet--(Rocky-linux)#automate-import-of-new-usenet-articles) and [/etc/mailtoss.sh](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom,-SMTP-and-email#automating-import-of-incoming-email) are two scripts that we run to import Usenet news and incoming email for each user. 
 
