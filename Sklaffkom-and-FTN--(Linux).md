@@ -232,6 +232,20 @@ Edit ```sklaff.h``` accordingly and take note of this line:
 ```
 Change this path to wherever you intend to store the FTN message files.  As you may note in our ```crashmail.prefs``` example above, we store each FTN based conferance in ```/ftn/echomail/conferance_name``` and these two settings are therefor connected and must both be correct. 
 
+Change these lines in ```ftntoss.c``` to match your nodenumber and the boss node you exchange FTN packets with: 
+
+```
+#define FTN_OUR_ZONE 21 
+#define FTN_OUR_NET 3
+#define FTN_OUR_NODE 242
+#define FTN_OUR_POINT 0 
+
+#define FTN_HUB_ZONE 21
+#define FTN_HUB_NET 3
+#define FTN_HUB_NODE 100
+#define FTN_HUB_POINT 0
+```
+
 After you have compiled and installed the new version of Sklaffkom (make sure to copy the updated ```help.swe``` and ```help.eng``` directories to ```/usr/local/sklaff/etc``` or wherever you have installed Sklaffkom) it's time to get some more stuff done. 
 
 Create these directories and make sure the sklaff user owns them: 
@@ -240,6 +254,25 @@ sudo mkdir -p /usr/local/sklaff/ftnqueue/tmp
 sudo mkdir -p /usr/local/sklaff/ftnqueue/pending
 sudo chown -R sklaff /usr/local/sklaff/ftnqueue
 sudo chmod -R og-rwx /usr/local/sklaff/ftnqueue
+```
+Fix file permissions (this will be fixed later in the automated install process): 
+```
+sudo chown -R sklaff:sklaff /usr/local/sklaff/db
+sudo find /usr/local/sklaff/db -type d -exec chmod 0700 {} +
+sudo find /usr/local/sklaff/db -type f -exec chmod 0600 {} +
+sudo chown sklaff:root /usr/local/sklaff/etc/conf
+sudo chmod 600 /usr/local/sklaff/etc/conf
+```
+
+Also create these directories for Netmail: 
+
+```
+sudo mkdir -p /usr/local/sklaff/ftnqueue/netmail/tmp
+sudo mkdir -p /usr/local/sklaff/ftnqueue/netmail/pending
+sudo chown -R sklaff:sklaff /usr/local/sklaff/ftnqueue/netmail
+sudo chmod 700 /usr/local/sklaff/ftnqueue/netmail
+sudo chmod 700 /usr/local/sklaff/ftnqueue/netmail/tmp
+sudo chmod 700 /usr/local/sklaff/ftnqueue/netmail/pending
 ```
 
 Insert these lines in your crontab file: 
@@ -253,6 +286,7 @@ A complete crontab file will look something like this:
 5 * * * * /etc/mailtoss.sh >/dev/null 2>&1
 5 * * * * /usr/local/bin/ftnqueue-runner > /dev/null 2>&1
 5 * * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
+5 * * * * /usr/local/bin/ftntoss --import-netmail all >/dev/null 2>&1
 5 * * * * /usr/local/bin/crashmail scan settings /etc/binkd/crashmail.prefs >/dev/null 2>&1
 
 ```
