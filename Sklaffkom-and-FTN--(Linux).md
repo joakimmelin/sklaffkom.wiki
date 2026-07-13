@@ -228,7 +228,8 @@ Make sure you have downloaded the latest code for Sklaffkom from [this repo](htt
 
 Edit ```sklaff.h``` accordingly and take note of this line: 
 ```
-#define FTN_SPOOL   "/etc/ftn/echomail"
+#define FTN_SPOOL   "/ftn/echomail"
+#define FTN_NETMAIL_SPOOL "/ftn/netmail" 
 ```
 Change this path to wherever you intend to store the FTN message files.  As you may note in our ```crashmail.prefs``` example above, we store each FTN based conferance in ```/ftn/echomail/conferance_name``` and these two settings are therefor connected and must both be correct. 
 
