@@ -285,6 +285,7 @@ A complete crontab file will look something like this:
 ```
 5 * * * * /etc/newstoss.sh >/dev/null 2>&1
 5 * * * * /etc/mailtoss.sh >/dev/null 2>&1
+5 * * * * /usr/local/bin/crashmail toss settings /etc/binkd/crashmail.prefs >/dev/null 2>&1
 5 * * * * /usr/local/bin/ftnqueue-runner > /dev/null 2>&1
 5 * * * * /usr/local/bin/ftntoss --import-all-areas --include-unsafe >/dev/null 2>&1
 5 * * * * /usr/local/bin/ftntoss --import-netmail all >/dev/null 2>&1
@@ -293,7 +294,7 @@ A complete crontab file will look something like this:
 ```
 [/etc/newstoss.sh](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom-and-Usenet--(Rocky-linux)#automate-import-of-new-usenet-articles) and [/etc/mailtoss.sh](https://github.com/joakimmelin/sklaffkom/wiki/Sklaffkom,-SMTP-and-email#automating-import-of-incoming-email) are two scripts that we run to import Usenet news and incoming email for each user. 
 
-Since we are executing Crashmails tossing of new incoming packages this does not need to be run via Crontab. 
+If you are executing Crashmails tossing of new incoming packages via Binkd the "crashmail toss" line does not need to be run via Crontab. 
 
 ## Create a FTN meeting in Sklaffkom
 
