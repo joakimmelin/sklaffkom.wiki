@@ -27,7 +27,32 @@ make CFLAGS="-O2 -D_DEFAULT_SOURCE -Wno-implicit-function-declaration"
 install -m 0755 finger/finger /usr/local/bin/finger
 install -m 0755 fingerd/fingerd /usr/local/sbin/fingerd
 ```
+To block Finger enquiries for the Root user, please modify the code for ```fingerd.c```: 
 
+if (!forwarding) {
+    t = strchr(s, '@');
+    if (t) {
+        fprintf(stderr,
+                "fingerd: forwarding not allowed\r\n");
+        syslog(LOG_WARNING, "rejected %s\n", s);
+        exit(1);
+    }
+}
+
+if (!strcmp(s, "root")) {
+    fprintf(stderr, "fingerd: access to root denied\r\n");
+    syslog(LOG_WARNING, "rejected finger request for root\n");
+    printf("Login incorrect\r\n");
+    fflush(stdout);
+    exit(0);
+}
+
+if (heavylogging) {
+    if (*s=='-') syslog(LOG_INFO, "option %s\n", s);
+    else syslog(LOG_INFO, "fingered %s\n", s);
+}
+
+```
 Create /etc/systemd/system/finger.socket: 
 ```
 [Unit]
