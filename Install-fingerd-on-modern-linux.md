@@ -29,6 +29,7 @@ install -m 0755 fingerd/fingerd /usr/local/sbin/fingerd
 ```
 To block Finger enquiries for the Root user, please modify the code for ```fingerd.c```: 
 
+```
 if (!forwarding) {
     t = strchr(s, '@');
     if (t) {
