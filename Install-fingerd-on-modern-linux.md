@@ -18,7 +18,25 @@ As mentioned - Finger is old and more dead as disco. Finger got a bad rep after 
 
 Please note you need to open port TCP/79 to the Internet to allow anyone to check these plans. Also - As demonstrated in our above example, Finger displays information about the user, the shell, login times, etc. If this concerns you, **do not** enable or open Finger to the Internet. 
 
-We have [patched it for you](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_compiled_for_rocky_linux_10_x64.tar.gz) for Rocky Linux 10 x64.  Unpack the archive in ```/usr/local/src``` or anywhere sane and then go into the directory and run these commands: 
+We have [patched the source code](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_compiled_for_rocky_linux_10_x64.tar.gz) for Rocky Linux 10 x64 and removed a lot of the information displayed when running finger to get information.  
+
+The patched source code is available here and now it displays the following: 
+
+```
+Login: joakim         			Name: Joakim Melin
+On since Thu Aug 20 09:52 (CEST) on pts/0 from 10.0.2.65
+   1 minute 32 seconds idle
+On since Thu Aug 20 09:53 (CEST) on pts/1 from 10.0.2.65
+   1 minute 32 seconds idle
+On since Thu Aug 20 10:15 (CEST) on pts/2 from 10.0.2.65
+   15 minutes 24 seconds idle
+No mail.
+Plan:
+This is my plan. 
+```
+
+
+Unpack the archive in ```/usr/local/src``` or anywhere sane and then go into the directory and run these commands: 
 
 ```
 make clean
@@ -26,38 +44,6 @@ make clean
 make CFLAGS="-O2 -D_DEFAULT_SOURCE -Wno-implicit-function-declaration"
 install -m 0755 finger/finger /usr/local/bin/finger
 install -m 0755 fingerd/fingerd /usr/local/sbin/fingerd
-```
-To block Finger enquiries for the Root user, please modify the code for ```fingerd.c```: 
-
-```
-if (!forwarding) {
-    t = strchr(s, '@');
-    if (t) {
-        fprintf(stderr,
-                "fingerd: forwarding not allowed\r\n");
-        syslog(LOG_WARNING, "rejected %s\n", s);
-        exit(1);
-    }
-}
-
-if (!strcmp(s, "root")) {
-    fprintf(stderr, "fingerd: access to root denied\r\n");
-    syslog(LOG_WARNING, "rejected finger request for root\n");
-    printf("Login incorrect\r\n");
-    fflush(stdout);
-    exit(0);
-}
-
-if (heavylogging) {
-    if (*s=='-') syslog(LOG_INFO, "option %s\n", s);
-    else syslog(LOG_INFO, "fingered %s\n", s);
-}
-
-```
-
-You may also want to strip other information, for example which shell the user has setup.  Comment out this line in lprint.c: 
-```
-xprintf("\tShell: %-s\n", *pn->shell ? pn->shell : _PATH_BSHELL); 
 ```
 
 Create /etc/systemd/system/finger.socket: 
