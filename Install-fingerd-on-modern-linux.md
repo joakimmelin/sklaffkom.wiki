@@ -23,6 +23,7 @@ We have [patched the source code](https://github.com/joakimmelin/sklaffkom/blob/
 [The patched source code is available here](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_sanitized_patched_for_rocky_linux_10_x64.tar.gz) and now it displays the following when someone runs ```finger@username```: 
 
 ```
+me@host# finger joakim@sklaffkom.se
 Login: joakim         			Name: Joakim Melin
 On since Thu Aug 20 09:52 (CEST) on pts/0 from 10.0.2.65
    1 minute 32 seconds idle
