@@ -14,7 +14,7 @@ This is my plan.
 ```
 ## How to install Fingerd
 
-As mentioned - Finger is old and more dead as disco. Finger got a bad rep after the [Robert Norris worm back in the late 1980s](https://en.wikipedia.org/wiki/Morris_worm) that utilized fingerd and other Unix system components. 
+As mentioned - Finger is old and more dead as disco. Finger got a bad rep after the [Robert Norris worm back in the late 1980s](https://en.wikipedia.org/wiki/Morris_worm) that utilized a bug in fingerd and other Unix system components. The vulnability that enabled denial-of-service attacks in bsd-finger was patched in version 0.16.  The latest (last?) version of bsd-finger is 0.17 which is the one this guide is based on. There are plenty of other fingerd implementations to try. Please tell us if you did. 
 
 Please note you need to open port TCP/79 to the Internet to allow anyone to check these plans. Also - As demonstrated in our above example, Finger displays information about the user, the shell, login times, etc. If this concerns you, **do not** enable or open Finger to the Internet. 
 
@@ -54,6 +54,12 @@ if (heavylogging) {
 }
 
 ```
+
+You may also want to strip other information, for example which shell the user has setup.  Comment out this line in lprint.c: 
+```
+xprintf("\tShell: %-s\n", *pn->shell ? pn->shell : _PATH_BSHELL); 
+```
+
 Create /etc/systemd/system/finger.socket: 
 ```
 [Unit]
