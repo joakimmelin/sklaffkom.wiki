@@ -20,7 +20,7 @@ Please note you need to open port TCP/79 to the Internet to allow anyone to chec
 
 We have [patched the source code](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_compiled_for_rocky_linux_10_x64.tar.gz) for Rocky Linux 10 x64 and removed a lot of the information displayed when running finger to get information.  
 
-The patched source code is available here and now it displays the following: 
+[The patched source code is available here](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_sanitized_patched_for_rocky_linux_10_x64.tar.gz) and now it displays the following when someone runs ```finger@username```: 
 
 ```
 Login: joakim         			Name: Joakim Melin
@@ -34,7 +34,7 @@ No mail.
 Plan:
 This is my plan. 
 ```
-
+You are of course free to run whichever version of bsd-fingerd you prefer but if you are to offer this to the Internet, we strongly recommend using the sanitized version. 
 
 Unpack the archive in ```/usr/local/src``` or anywhere sane and then go into the directory and run these commands: 
 
