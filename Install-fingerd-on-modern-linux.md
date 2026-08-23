@@ -18,26 +18,20 @@ As mentioned - Finger is old and more dead as disco. Finger got a bad rep after 
 
 Please note you need to open port TCP/79 to the Internet to allow anyone to check these plans. Also - As demonstrated in our above example, Finger displays information about the user, the shell, login times, etc. If this concerns you, **do not** enable or open Finger to the Internet. 
 
-We have [patched the source code](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_compiled_for_rocky_linux_10_x64.tar.gz) for Rocky Linux 10 x64 and removed a lot of the information displayed when running finger to get information.  
+We have [patched the source code](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_compiled_for_rocky_linux_10_x64.tar.gz) for Rocky Linux 10 x64 which means it compiles and installs fine. It also shows everything that Finger is supposed to show, which is not a very good idea if offering Finger access to the entire world. 
 
-[The patched source code is available here](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_sanitized_patched_for_rocky_linux_10_x64.tar.gz) ([source if you want to do a PR](https://github.com/joakimmelin/sklaffkom/tree/master/additional_software/bsd-finger-0.17_sanitized_patched_for_rocky_linux_10_x64/bsd-finger-0.17)) and now it displays the following when someone runs ```finger@username```: 
+Instead, you can choose to use what we call ["the sanitized version"](https://github.com/joakimmelin/sklaffkom/blob/master/additional_software/bsd-finger-0.17_sanitized_patched_for_rocky_linux_10_x64.tar.gz) ([source if you want to do a PR](https://github.com/joakimmelin/sklaffkom/tree/master/additional_software/bsd-finger-0.17_sanitized_patched_for_rocky_linux_10_x64/bsd-finger-0.17)) which strips loads of information you don't want to show the rest of the world: 
 
 ```
 me@host# finger joakim@sklaffkom.se
 Login: joakim         			Name: Joakim Melin
 On since Thu Aug 20 09:52 (CEST) on pts/0 from 10.0.2.65
    1 minute 32 seconds idle
-On since Thu Aug 20 09:53 (CEST) on pts/1 from 10.0.2.65
-   1 minute 32 seconds idle
-On since Thu Aug 20 10:15 (CEST) on pts/2 from 10.0.2.65
-   15 minutes 24 seconds idle
 No mail.
 Plan:
 This is my plan. 
 ```
-You are of course free to run whichever version of bsd-fingerd you prefer but if you are to offer this to the Internet, we strongly recommend using the sanitized version. 
-
-Unpack the archive in ```/usr/local/src``` or anywhere sane and then go into the directory and run these commands: 
+Unpack the archive in ```/usr/local/src``` like an intelligent person and then go into the directory and run these commands: 
 
 ```
 make clean
@@ -83,9 +77,7 @@ ProtectHome=no
 [Install]
 WantedBy=multi-user.target
 ```
-
 Run these commands to register and enable the systemd service: 
-
 ```
 systemctl daemon-reload
 systemctl enable --now finger.socket
@@ -99,5 +91,8 @@ setfacl -m u:fingerd:r /home/username/.plan
 setfacl -m u:fingerd:--x /home/username
 ```
 
+Note: If you are running a local firewall on your Sklaffkom server you need to allow incoming traffic on port TCP/79.  If you are running SELinux on your Sklaffkom server you are on your own. 
+
+Good luck! 
 
 
