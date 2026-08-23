@@ -47,7 +47,7 @@ install -m 0755 finger/finger /usr/local/bin/finger
 install -m 0755 fingerd/fingerd /usr/local/sbin/fingerd
 ```
 
-Create /etc/systemd/system/finger.socket: 
+Create ```/etc/systemd/system/finger.socket```: 
 ```
 [Unit]
 Description=Finger Protocol Socket
@@ -60,7 +60,7 @@ Accept=yes
 WantedBy=sockets.target
 ```
 
-Create the systemd service at /etc/systemd/system/finger@.service: 
+Create the systemd service at ```/etc/systemd/system/finger@.service```: 
 ```
 [Unit]
 Description=Finger Server
@@ -91,3 +91,13 @@ systemctl daemon-reload
 systemctl enable --now finger.socket
 ```
 Check if the service is running by entering ```systemctl status finger.socket```. 
+
+Please note that **you need to add ACL read permissions to each users home directory and .plan file** for fingerd to be able to read it over the network: 
+
+```
+setfacl -m u:fingerd:r /home/username/.plan
+setfacl -m u:fingerd:--x /home/username
+```
+
+
+
