@@ -2,7 +2,7 @@
 
 [Finger](https://en.wikipedia.org/wiki/Finger_(protocol)) is one of those old cool protocols that have been forgotten. I suggest you read more [here](https://en.andros.dev/blog/54572bc7/finger-the-1971-social-network-that-never-died/). John Carmack of id Software fame used [Plan files to tell the world what he was working on](https://github.com/ESWAT/john-carmack-plan-archive) at the time. Very cool. 
 
-Anyway - Since you can change your .plan file from within Sklaffkom (if you are running it on FreeBSD, mind you. We are working on it for Linux...), it would be cool to allow others to read that Plan file via the Finger command. Example: you can from any "Unix" box (Linux, BSD, MacOS etc) and even Windows 11 enter ```finger username@host``` and you will get this kind of output back: 
+Anyway - Since you can change your .plan file from within Sklaffkom (if you are running it on FreeBSD, mind you. We are working on it for Linux...), it would be cool to allow others to read that Plan file via the Finger command. Example: you can from any "Unix" box (Linux, BSD, MacOS etc) and even Windows 11 enter ```finger username@host``` and (if the remote host for some reason has Fingerd running, which is highly unlikely these days) you will get this kind of output back: 
 
 ```
 me@host# finger joakim@sklaffkom.se
@@ -12,9 +12,11 @@ No mail.
 Plan:
 This is my plan. 
 ```
+The Plan file is located in ~/.plan. 
+
 ## How to install Fingerd
 
-As mentioned - Finger is old and more dead as disco. Finger got a bad rep after the [Robert Norris worm back in the late 1980s](https://en.wikipedia.org/wiki/Morris_worm) that utilized a bug in fingerd and other Unix system components. The vulnability that enabled denial-of-service attacks in bsd-finger was patched in version 0.16.  The latest (last?) version of bsd-finger is 0.17 which is the one this guide is based on. There are plenty of other fingerd implementations to try. Please tell us if you did. 
+As mentioned - Finger is old and more dead than disco. Finger got a bad rep after the [Robert Norris worm back in the late 1980s](https://en.wikipedia.org/wiki/Morris_worm) that utilized a bug in fingerd and other Unix system components. The vulnability that enabled denial-of-service attacks in bsd-finger was patched in version 0.16.  The latest (last?) version of bsd-finger is 0.17 which is the one this guide is based on. There are plenty of other fingerd implementations to try. Please tell us if you did. 
 
 Please note you need to open port TCP/79 to the Internet to allow anyone to check these plans. Also - As demonstrated in our above example, Finger displays information about the user, the shell, login times, etc. If this concerns you, **do not** enable or open Finger to the Internet. 
 
