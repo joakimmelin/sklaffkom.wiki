@@ -7,7 +7,7 @@ Anyway - Since you can change your .plan file from within Sklaffkom (if you are 
 ```
 me@host# finger joakim@sklaffkom.se
 Login: joakim         			Name: Joakim Melin
-Directory: /home/joakim                 Shell: /bin/bash
+Directory: /home/joakim          Shell: /bin/bash
 No mail.
 Plan:
 This is my plan. 
