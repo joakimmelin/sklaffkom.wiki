@@ -2,7 +2,7 @@
 
 [Finger](https://en.wikipedia.org/wiki/Finger_(protocol)) is one of those old cool protocols that have been forgotten. I suggest you read more [here](https://en.andros.dev/blog/54572bc7/finger-the-1971-social-network-that-never-died/). John Carmack of id Software fame used [Plan files to tell the world what he was working on](https://github.com/ESWAT/john-carmack-plan-archive) at the time. Very cool. 
 
-Anyway - Since you can change your .plan file from within Sklaffkom (if you are running it on FreeBSD, mind you. We are working on it for Linux...), it would be cool to allow others to read that Plan file via the Finger command. Example: you can from any "Unix" box (Linux, BSD, MacOS etc) and even Windows 11 enter ```finger username@host``` and (if the remote host for some reason has Fingerd running, which is highly unlikely these days) you will get this kind of output back: 
+Anyway - Since you can change your .plan file from within Sklaffkom ([this now works with both Linux and FreeBSD](https://github.com/joakimmelin/sklaffkom/pull/128)), it would be cool to allow others to read that Plan file via the Finger command. Example: you can from any "Unix" box (Linux, BSD, MacOS etc) and even Windows 11 enter ```finger username@host``` and (if the remote host for some reason has Fingerd running, which is highly unlikely these days) you will get this kind of output back: 
 
 ```
 me@host# finger joakim@sklaffkom.se
