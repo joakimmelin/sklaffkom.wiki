@@ -20,9 +20,9 @@ Running `mmcli -L` now shows the modem:
 
 `/org/freedesktop/ModemManager1/Modem/0 [huawei] E3276`
 
-Please not the `/Modem/0` part of the above line. The number zero (0) is the ID of the modem. This will change to a one (1) the next time you reboot your Sklaffkom box. After that, it will be a two (2), and so on. 
+**Please note**: the `/Modem/0` part of the above line. The number zero (0) is the ID of the modem. This will change to a one (1) the next time you reboot your Sklaffkom box. After that, it will be a two (2), and so on. This number is used a lot as you will see later in this documentation. 
 
-Running mmcli -m 0 gives this output: 
+Running `mmcli -m 0` gives this output: 
 
 ` --------------------------------`\
   `General  |                 path: /org/freedesktop/ModemManager1/Modem/0`\
@@ -59,5 +59,11 @@ Running mmcli -m 0 gives this output:
   `3GPP EPS | ue mode of operation: csps-2`\
   `--------------------------------`\
   `SIM      |     primary sim path: /org/freedesktop/ModemManager1/SIM/0`\
+
+Enable the modem by running `mmcli -m 0 --enable`, then force the modem into primarely using 2G: `mmcli -m 0 --set-allowed-modes=2g`. Enter the SIM card pin code with `mmcli -i 0 --pin=1234`.   
+
+Please note that I had disabled the pin code for the SIM card. I did this with the command `mmcli -i 0 --disable-pin--pin=1234`  
+
+Run `mmcli -m 0` again to check everything is fine.  If so, try sending a SMS message to the number of the SIM card in the USB modem. Then run `mmcli -m 0 --messaging-list-sms` to see if the message arrived safely. If so, you can read 
 
 
