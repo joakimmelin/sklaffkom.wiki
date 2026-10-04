@@ -1,4 +1,6 @@
-This is a wild one.  [Peter](https://github.com/loppanloppis/) found a strange piece of code in the SKlaffkom repo named "[forwardtoyell](https://github.com/joakimmelin/sklaffkom/blob/master/forwardtoyell.c)" and after some discussions I remembered that Söderkom, the BBS that SKlaffkom was written for, used to have an old GSM phone connected to it via RS-232 (probably) and with this setup people could send SMS messages from their mobile phones to Söderkom, and the messages was then displayed as "yell" messages.  
+This is a wild one. Linux only at the moment.   
+
+[Peter](https://github.com/loppanloppis/) found a strange piece of code in the SKlaffkom repo named "[forwardtoyell](https://github.com/joakimmelin/sklaffkom/blob/master/forwardtoyell.c)" and after some discussions I remembered that Söderkom, the BBS that SKlaffkom was written for, used to have an old GSM phone connected to it via RS-232 (probably) and with this setup people could send SMS messages from their mobile phones to Söderkom, and the messages was then displayed as "yell" messages.  
 
 Very funny. Also: very cool. So of course we needed to get this working. 
 
