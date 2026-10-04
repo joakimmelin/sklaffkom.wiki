@@ -88,9 +88,11 @@ This is solved by creating `/etc/polkit-1/rules.d/50-sklaff-sms.rules` with the 
 
 Create these directories: 
 
-```sudo mkdir -p /usr/local/sklaff/db/sms/{incoming,processed,failed}
+```
+sudo mkdir -p /usr/local/sklaff/db/sms/{incoming,processed,failed}
 sudo chown -R sklaff:sklaff /usr/local/sklaff/db/sms
-sudo chmod 750 /usr/local/sklaff/db/sms/{incoming,processed,failed}```
+sudo chmod 750 /usr/local/sklaff/db/sms/{incoming,processed,failed}
+```
 
 
 
