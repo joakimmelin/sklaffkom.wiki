@@ -78,14 +78,14 @@ First and foremost - you may have an issue wherein the SMS messages aren't delet
 `not authorized for 'org.freedesktop.ModemManager1.Messaging'`
 
 This is solved by creating `/etc/polkit-1/rules.d/50-sklaff-sms.rules` with the following lines: 
-
-`polkit.addRule(function(action, subject) {`\
-    `if (action.id == "org.freedesktop.ModemManager1.Messaging" &&`\
-        `subject.user == "sklaff") {`\
-        `return polkit.Result.YES;`\
-    `}`\
-`});`\
-
+```
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.ModemManager1.Messaging" &&
+        subject.user == "sklaff") {
+        return polkit.Result.YES;
+    }
+});
+```
 Create these directories: 
 
 ```
