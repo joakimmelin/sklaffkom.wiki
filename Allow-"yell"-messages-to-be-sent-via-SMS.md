@@ -17,7 +17,7 @@ I inserted the SIM card, connected the modem to one of my Proxmox servers that's
 This is of course not entirely correct. I fixed this by running `usb_modeswitch -v 0x12d1 -p 0x14fe -J`. 
 
 -------------------
-**Please note**: if you do not have usb_modeswitch available in your distros repos, you can install it yourself - [instructions here](https://github.com/joakimmelin/sklaffkom/wiki/Make-usb%E2%80%90modeswitch-work-in-Rocky-Linux-10). 
+**Please note**: if you do not have usb_modeswitch available in your distros repos, you can install it yourself - [instructions here](https://github.com/joakimmelin/sklaffkom/wiki/Make-usb_modeswitch-work-in-Rocky-Linux-10). 
 -------------------
 
 After this, I had to go into Proxmox and re-configure the USB passthrough since the modem now had a different ID. After doing this and running `lsusb` I now got this output instead: 
