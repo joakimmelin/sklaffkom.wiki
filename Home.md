@@ -11,3 +11,4 @@ Welcome to the Sklaffkom wiki!
 [Frotz and Zork 1-3 (Linux and FreeBSD)](https://github.com/joakimmelin/sklaffkom/wiki/Frotz-and-Zork-(Linux-and-FreeBSD))\
 [Install Fingerd on modern Linux](https://github.com/joakimmelin/sklaffkom/wiki/install-fingerd-on-modern-linux)\
 [Allow users to change their full display name](https://github.com/joakimmelin/sklaffkom/wiki/Allow-users-to-change-their-full-name)
+[Allow SMS messages to be sent as "yell" messages to all users logged in](https://github.com/joakimmelin/sklaffkom/wiki/Allow-%22yell%22-messages-to-be-sent-via-SMS)
