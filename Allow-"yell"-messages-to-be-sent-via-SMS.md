@@ -24,7 +24,7 @@ Please not the `/Modem/0` part of the above line. The number zero (0) is the ID 
 
 Running mmcli -m 0 gives this output: 
 
-` --------------------------------`
+` --------------------------------`\
   `General  |                 path: /org/freedesktop/ModemManager1/Modem/0`\
            `|            device id: bbee4af91b13bbb3a2fc1cf28ea471a27925a74d`\
   `--------------------------------`\
