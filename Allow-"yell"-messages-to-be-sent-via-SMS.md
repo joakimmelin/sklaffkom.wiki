@@ -88,13 +88,70 @@ polkit.addRule(function(action, subject) {
     }
 });
 ```
-Create these directories: 
+Create these directories and set correct properties: 
 
 ```
 sudo mkdir -p /usr/local/sklaff/db/sms/{incoming,processed,failed}
 sudo chown -R sklaff:sklaff /usr/local/sklaff/db/sms
 sudo chmod 750 /usr/local/sklaff/db/sms/{incoming,processed,failed}
 ```
+Run `mmcli -m 0` and note your IMEI number for the SIM card. Then edit /etc/smsimport.conf in the Sklaffkom source directory and add this on line 7: 
 
+`IMEI="YOUR_IMEI_NUMBER"`
 
+Move back to the Sklaffkom source directory and run: 
 
+`make forwardtoyell`
+
+Copy it to the directory where other Sklaffkom binaries are located (usually `/usr/local/bin/`)
+
+`cp forwardtoyell /usr/local/bin/`
+
+Also copy the script named smsimport to the same directory: 
+
+`sudo cp smsimport /usr/local/bin/`
+
+And copy the script named "smsprocess" to the same directory: 
+
+`sudo cp smsimport /usr/local/bin/`
+
+Login to Sklaffkom with your usual SKlaffkom user. Open a separate shell window and login to the Sklaffkom server as root (or becomde root) and run: 
+
+`printf 'SMS test\n\nTesting the new modem! :)\n!s\n4673123456\n' >/tmp/sms-test`
+`forwardtoyell /tmp/sms-test`
+
+You should now see a message in Sklaffkom that says: 
+
+```
+(See) time ->
+
+SMS (4673123456): Testing the new modem! :)
+
+(See) time ->
+```
+
+As the root user, run this command: 
+
+`smsimport -v`
+
+You should now see something like this: 
+
+```
+smsimport: using modem /org/freedesktop/ModemManager1/Modem/0
+smsimport: preparing local spool /usr/local/sklaff/db/sms
+smsimport: storing 20260926T233200-2542022341.sms locally
+successfully deleted SMS from modem
+smsimport: deleted /org/freedesktop/ModemManager1/SMS/1 from modem
+```
+You can also check for any files in `/usr/local/sklaff/db/sms/incoming/`. 
+
+Right!  Last piece of the puzzle is to import the actual SMS messages to Sklaffkom.  Make sure you placed the all the scripts and binaries in the correct directories. 
+
+Make yourself the sklaff user and edit the crontab file with `crontab -e`.  Enter the following: 
+
+```
+PATH=/usr/local/bin:/usr/bin:/bin
+* * * * * /usr/local/bin/smsimport
+* * * * * /usr/local/bin/smsprocess
+```
+This will run `/usr/local/bin/smsimport` and `/usr/local/bin/smsprocess` every minute. Try running them manually first to see that all permissions and such is OK.  You may have an error message regarding the SMS database directory in `/usr/local/sklaff/db/SMS` - make sure `sklaff:sklaff` owns it and set the permissions to 700 or something. 
