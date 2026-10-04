@@ -6,6 +6,8 @@ Peter found an old 4G USB modem, got a SIM card from Telia (the carrier the 4G U
 
 The modem used is a Huawei E3276. I (Joakim) decided to get exact that model which I did for 99SEK (~€10). New and sealed. 
 
+**Configuring the modem**
+
 I inserted the SIM card, connected the modem to one of my Proxmox servers that's running Sklaffkom. I then configured a USB passthrough in Proxmox for the modem, logged in on the Sklaffkom server and ran `lsusb`.  This line showed up: 
 
 `Bus 002 Device 006: ID 12d1:14fe Huawei Technologies Co., Ltd. Modem (Mass Storage Mode)`
@@ -64,6 +66,27 @@ Enable the modem by running `mmcli -m 0 --enable`, then force the modem into pri
 
 Please note that I had disabled the pin code for the SIM card. I did this with the command `mmcli -i 0 --disable-pin--pin=1234`  
 
-Run `mmcli -m 0` again to check everything is fine.  If so, try sending a SMS message to the number of the SIM card in the USB modem. Then run `mmcli -m 0 --messaging-list-sms` to see if the message arrived safely. If so, you can read 
+Run `mmcli -m 0` again to check everything is fine.  If so, try sending a SMS message to the number of the SIM card in the USB modem. Then run `mmcli -s 0` to see if the message arrived safely. If so, you can read the message by running `mmcli -s 0`. 
+
+**Configuring Sklaffkom**
+
+So, now the modem hopefully works and you can receive messages. 
+
+First and foremost - you may have an issue wherein the SMS messages aren't deleted after being delivered to Sklaffkom: 
+
+`PolicyKit authorization failed:`
+`not authorized for 'org.freedesktop.ModemManager1.Messaging'`
+
+This is solved by creating `/etc/polkit-1/rules.d/50-sklaff-sms.rules` with the following lines: 
+
+`polkit.addRule(function(action, subject) {`
+    `if (action.id == "org.freedesktop.ModemManager1.Messaging" &&`
+        `subject.user == "sklaff") {`
+        `return polkit.Result.YES;`
+    `}`
+`});`
+
+
+
 
 
