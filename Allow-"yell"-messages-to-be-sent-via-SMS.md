@@ -26,41 +26,43 @@ Running `mmcli -L` now shows the modem:
 
 Running `mmcli -m 0` gives this output: 
 
-` --------------------------------`\
-  `General  |                 path: /org/freedesktop/ModemManager1/Modem/0`\
-           `|            device id: bbee4af91b13bbb3a2fc1cf28ea471a27925a74d`\
-  `--------------------------------`\
-  `Hardware |         manufacturer: huawei`\
-           `|                model: E3276`\
-           `|    firmware revision: 21.263.03.01.07`\
-           `|            supported: gsm-umts`\
-           `|              current: gsm-umts`\
-           `|         equipment id: 863781016261274`\
-  `--------------------------------`\
-  `System   |               device: /sys/devices/pci0000:00/0000:00:1e.0/0000:02:1b.0/usb2/2-2`\
-           `|              physdev: /sys/devices/pci0000:00/0000:00:1e.0/0000:02:1b.0/usb2/2-2`\
-           `|              drivers: huawei_cdc_ncm, option`\
-           `|               plugin: huawei`\
-           `|         primary port: cdc-wdm0`\
-           `|                ports: cdc-wdm0 (at), ttyUSB1 (at), ttyUSB2 (at), wws27u2i2 (net)`\
-  `--------------------------------`\
-  `Status   |       unlock retries: sim-pin (3), sim-puk (10), sim-pin2 (3), sim-puk2 (10)`\
-           `|                state: disabled`\
-           `|          power state: on`\
-  `--------------------------------`\
-  `Modes    |            supported: allowed: 2g; preferred: none`\
-           `|                       allowed: 3g; preferred: none`\
-           `|                       allowed: 4g; preferred: none`\
-           `|                       allowed: 2g, 3g, 4g; preferred: none`\
-           `|              current: allowed: 2g, 3g, 4g; preferred: none`\
-  `--------------------------------`\
-  `IP       |            supported: ipv4`\
-  `--------------------------------`\
-  `3GPP     |                 imei: <redacted>`\
-  `--------------------------------`\
-  `3GPP EPS | ue mode of operation: csps-2`\
-  `--------------------------------`\
-  `SIM      |     primary sim path: /org/freedesktop/ModemManager1/SIM/0`\
+```
+ --------------------------------
+  General  |                 path: /org/freedesktop/ModemManager1/Modem/0
+           |            device id: bbee4af91b13bbb3a2fc1cf28ea471a27925a74d
+  --------------------------------
+  Hardware |         manufacturer: huawei
+           |                model: E3276
+           |    firmware revision: 21.263.03.01.07
+           |            supported: gsm-umts
+           |              current: gsm-umts
+           |         equipment id: 863781016261274
+  --------------------------------
+  System   |               device: /sys/devices/pci0000:00/0000:00:1e.0/0000:02:1b.0/usb2/2-2
+           |              physdev: /sys/devices/pci0000:00/0000:00:1e.0/0000:02:1b.0/usb2/2-2
+           |              drivers: huawei_cdc_ncm, option
+           |               plugin: huawei
+           |         primary port: cdc-wdm0
+           |                ports: cdc-wdm0 (at), ttyUSB1 (at), ttyUSB2 (at), wws27u2i2 (net)
+  --------------------------------
+  Status   |       unlock retries: sim-pin (3), sim-puk (10), sim-pin2 (3), sim-puk2 (10)
+           |                state: disabled
+           |          power state: on
+  --------------------------------
+  Modes    |            supported: allowed: 2g; preferred: none
+           |                       allowed: 3g; preferred: none
+           |                       allowed: 4g; preferred: none
+           |                       allowed: 2g, 3g, 4g; preferred: none
+           |              current: allowed: 2g, 3g, 4g; preferred: none
+  --------------------------------
+  IP       |            supported: ipv4
+  --------------------------------
+  3GPP     |                 imei: <redacted>
+  --------------------------------
+  3GPP EPS | ue mode of operation: csps-2
+  --------------------------------
+  SIM      |     primary sim path: /org/freedesktop/ModemManager1/SIM/0
+```
 
 Enable the modem by running `mmcli -m 0 --enable`, then force the modem into primarely using 2G: `mmcli -m 0 --set-allowed-modes=2g`. Enter the SIM card pin code with `mmcli -i 0 --pin=1234`.   
 
