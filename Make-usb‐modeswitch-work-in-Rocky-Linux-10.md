@@ -7,7 +7,7 @@ cd "$builddir"
 ```
 
 3. Download this: `curl -fLO https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-2.6.2.tar.bz2`
-4. Download this: `curl -fLO https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-data-20191128.tar.bz2`
+4. Download that: `curl -fLO https://www.draisberghof.de/usb_modeswitch/usb-modeswitch-data-20191128.tar.bz2`
 
 5. Unpack this: `tar -xjf usb-modeswitch-2.6.2.tar.bz2`
 6. Unpack that: `tar -xjf usb-modeswitch-data-20191128.tar.bz2`
@@ -16,7 +16,7 @@ cd "$builddir"
 
 8. Build that: `cd ../usb-modeswitch-data-20191128 & make install`
 
-9: Verify:
+9. Verify:
 
 ```
 usb_modeswitch --version
