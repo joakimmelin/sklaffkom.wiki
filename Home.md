@@ -9,5 +9,5 @@ Welcome to the Sklaffkom wiki!
 [SWnet](https://github.com/joakimmelin/sklaffkom/wiki/Swnet)\
 [Connect analogue modems to Sklaffkom](https://github.com/joakimmelin/sklaffkom/wiki/Connect-analogue-modem-to-Sklaffkom)\
 [Frotz and Zork 1-3 (Linux and FreeBSD)](https://github.com/joakimmelin/sklaffkom/wiki/Frotz-and-Zork-(Linux-and-FreeBSD))\
-[Install Fingerd on modern Linux](https://github.com/joakimmelin/sklaffkom/wiki/install-fingerd-on-modern-linux)
+[Install Fingerd on modern Linux](https://github.com/joakimmelin/sklaffkom/wiki/install-fingerd-on-modern-linux)\
 [Allow users to change their full display name](https://github.com/joakimmelin/sklaffkom/wiki/Allow-users-to-change-their-full-name)
