@@ -112,7 +112,7 @@ Move in to the ``` crashmail```  directory and run ``` make linux```.  This will
 
 ### Configure Crashmail
 
-This is a working ```crashmail.prefs``` file.  Again: **Make sure you change all settings (paths, node numbers, etc) to match your own. Do not use this file as-is!**
+This is a working ```crashmail.prefs``` file.  Again: **Make sure you change all settings (paths, node numbers, etc) to match your own. Do not use this file as-is!**.  Also note:  Sklaffkom reads the information about your node numbers in every FTN network you are a member of from ```crashmail.prefs```. 
 
 ```
 SYSOP "Joakim Melin"
@@ -232,20 +232,6 @@ Edit ```sklaff.h``` accordingly and take note of this line:
 #define FTN_NETMAIL_SPOOL "/ftn/netmail" 
 ```
 Change this path to wherever you intend to store the FTN message files.  As you may note in our ```crashmail.prefs``` example above, we store each FTN based conferance in ```/ftn/echomail/conferance_name``` and these two settings are therefor connected and must both be correct. 
-
-Change these lines in ```ftntoss.c``` to match your nodenumber and the boss node you exchange FTN packets with: 
-
-```
-#define FTN_OUR_ZONE 21 
-#define FTN_OUR_NET 3
-#define FTN_OUR_NODE 242
-#define FTN_OUR_POINT 0 
-
-#define FTN_HUB_ZONE 21
-#define FTN_HUB_NET 3
-#define FTN_HUB_NODE 100
-#define FTN_HUB_POINT 0
-```
 
 After you have compiled and installed the new version of Sklaffkom (make sure to copy the updated ```help.swe``` and ```help.eng``` directories to ```/usr/local/sklaff/etc``` or wherever you have installed Sklaffkom) it's time to get some more stuff done. 
 
