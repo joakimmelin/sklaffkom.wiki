@@ -10,9 +10,9 @@ Examples of message networks includes [FsxNet](https://github.com/fsxnet), [Fido
 
 You need some more software to get this working. The first thing you need to figure out is how to get [Binkd](https://github.com/pgul/binkd) to work. Binkd (or "The Binkley Daemon") is what is called a "mailer" - it's the transport mechanism to recieve and send messages to and from your Sklaffkom system and it operates via it's own protocol (the Binkd protocol). Back in ye olden days (*sits down on the back porch and lights up a pipe*) mailers like [FrontDoor](https://defsol.com/) and [BinkleyTerm](http://www.bbsdocumentary.com/library/PROGRAMS/FRONTENDS/BINKLEYTERM/) used analogue modems and the POTS ("Plain Old Telephone System") to transmit this data and even while you technically can get both these software packages to work over TCP/IP, they do not support Linux. 
 
-Binkd supports Linux, it's well tested and solid as a rock. So we'll go with Binkd. Hell, Binkd is ported to everything from AmigaOS and OS/2 to Windows NT and onwards. 
+Binkd supports both Linux and FreeBSD, it's well tested and solid as a rock. So we'll go with Binkd. Hell, Binkd is ported to everything from AmigaOS and OS/2 to Windows NT and onwards. 
 
-(Rumor has it there is a Linux version of FrontDoor in the works. We'll update this guide when it becomes available.)
+(Rumor has it there is a [Linux version of FrontDoor in the works](https://reboot.defsol.com). We'll update this guide when it becomes available.)
 
 You also require a "Tosser" - this is a piece of software that takes the incoming message packages recieved by Binkd, sorts them and puts them in the right directory and also collects outgoing messages and puts them in the correct directory for Binkd to send out to the world. Any sane person will use Crashmail, and so will we. Please note that Sklaffkom does not support the otherwise excellent JAM message database - we can only deal with files in the plain old .MSG format so any tosser that does not support that will not work. 
 
@@ -20,7 +20,7 @@ Last but not least, you need software to unpack and pack the message packages. S
 
 ### Compile Binkd on Rocky Linux 
 
-If you are one of the unfortunate souls who thinks using Ubuntu Linux is a good idea, then you can simply install Binkd from the regular apt repo. 
+If you are one of the unfortunate souls who thinks using Ubuntu Linux is a good idea, then you can simply install Binkd from the regular apt repo. FreeBSD also has Binkd in it's package repo (```pkg install net/binkd```). 
 
 If you however value stability, order, stability and thinks long beards are a good thing, then you can use Rocky Linux 10 and you have to compile the damn thing yourself. 
 
@@ -298,7 +298,38 @@ If you are executing Crashmails tossing of new incoming packages via Binkd the "
 
 ## Create a FTN meeting in Sklaffkom
 
-Create a new meeting as usual and select FTN as the meeting type. Make sure you name the meeting exactly like it's named in the network you participate in. Example: If the echo is named ```FSX_GEN```, you need to name the meeting ```FSX_GEN``` and this name need to match the name of the directory you configured in Crashmail. 
+Create a new conference as usual and select FTN as the conference type. Make sure you name the meeting exactly like it's named in the network you participate in. Example: If the echo is named ```FSX_GEN```, you need to name the meeting ```FSX_GEN``` and this name need to match the name of the directory you configured in Crashmail. 
+
+Now, naming these conferences like their tags may or may not be to your liking. So once the FTN conferences are created, you can perform this little "hack" to get them to look nicer (this setting will be available later from within Sklaffkom. Promise!): 
+
+1. Run ```sklaffadm conflist```. This lists all your conferences in Sklaffkom.  Make note of the number of the conference you want to rename. In this example, we want to rename ```FSX_VIDEO``` something more descriptive. 
+
+2. Navigate to ```/usr/local/sklaff/db/<number of the conference you want to rename>```
+
+In our example, ```FSX_VIDEO``` is listed in the conference list as number 68. Thus, we navigate to ```/usr/local/sklaff/db/68```. 
+
+3. Create a file called ```ftnconf```. Make sure the user Sklaff and the group Sklaff owns this file. In the file you enter the following lines: 
+
+```
+![version]
+1
+![type]
+echomail
+![domain]
+fsxnet
+![tag]
+FSX_VIDEO
+```
+
+Save this file. Then run ```sklaffadm conflist``` again to make sure that Sklaffkom can see all the conferences. 
+
+Then you login to Sklaffkom and change the name of ```FSX_VIDEO``` to something more nice like ```FSX Movies and TV``` for example. 
+
+Run ```sklaffadm conflist``` again to make sure the conference is listed correctly.  Last but not least, try to run an import with ```ftntoss``` to make sure it doesn't crash or complains: 
+
+```sudo -u sklaff /usr/local/bin/ftntoss --import-all-areas --include-unsafe```
+
+If all is good, you can then repeat the process for each FTN based conference you want to rename. Make sure you set the correct tag in the ```ftnconf``` file for each FTN based conference. You cannot use the same tag in two different conferences as this will import messages for one conference into the other and vice-versa. Not good. 
 
 ### Compiling additional software
 
