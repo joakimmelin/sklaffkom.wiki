@@ -20,7 +20,7 @@ I'm stressing this because if you get this wrong you will most likely be banned 
 
 So I did what every normal person would do: I decided to run my email server at home, side by side with my Sklaffkom server.  
 
-To accomplish this I have a email relay server running the [Proxmox mail gateway](https://www.proxmox.com/en/products/proxmox-mail-gateway/overview), a fine and proper piece of software. This allows me to route email for all my domains to any target server I want, over any port I want.  For about €10 per month I rent my virtual private server and run the email relay server (which also stops spam, malware, etc). 
+To accomplish this I have a email relay server running the [Proxmox mail gateway](https://www.proxmox.com/en/products/proxmox-mail-gateway/overview), a fine and proper piece of software in a VPS somewhere in Europe. This allows me to route email for all my domains to any target server I want, over any port I want.  
 
 This is also all good. 
 
@@ -122,6 +122,21 @@ Sklaffkom does not yet know that email has been received and stored properly. So
 sudo -u sklaff /usr/local/bin/mailtoss mranderson
 sudo -u sklaff /usr/local/bin/mailtoss mrsmith
 ```
+
+Tip: If you want to get an email in Sklaffkom every time someone applies for an account, edit the fine ```/etc/aliases``` and add this line: 
+
+```
+sklaff:     username who should receive the applications
+```
+
+For example:
+
+```
+sklaff:    bob
+```
+
+run ```newaliases``` and ```postalias /etc/aliases``` and then reload Postfix with ```postfix reload```. 
+
 
 It's not pretty, but it works. 
 
