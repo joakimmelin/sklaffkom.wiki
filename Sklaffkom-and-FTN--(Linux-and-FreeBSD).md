@@ -101,7 +101,9 @@ WantedBy=multi-user.target
 ```
 ## Install and compile Crashmail
 
-Crashmail was written in ye olden times by Johan Billing for the Amiga. Later it was ported to Linux and sometimes goes under the name "Crashmail II".  If you are using Ubuntu Crashmail II will probably still be available in the official Ubuntu repo (at least that was the case in Ubuntu 22.04.5 LTS).  If you are using some other Linux distribution (i.e any RHEL derivate) then you need to compile Crashmail-. 
+Crashmail was written in ye olden times by Johan Billing for the Amiga. Later it was ported to Linux and sometimes goes under the name "Crashmail II".  If you are using Ubuntu Crashmail II will probably still be available in the official Ubuntu repo (at least that was the case in Ubuntu 22.04.5 LTS).  If you are using some other Linux distribution (i.e any RHEL derivate) then you need to compile Crashmail. 
+
+
 
 Clone this Git repo: 
 
@@ -286,6 +288,25 @@ If you are executing Crashmails tossing of new incoming packages via Binkd the "
 
 Create a new conference as usual and select FTN as the conference type. Make sure you name the meeting exactly like it's named in the network you participate in. Example: If the echo is named ```FSX_GEN```, you need to name the meeting ```FSX_GEN``` and this name need to match the name of the directory you configured in Crashmail. 
 
+With Sklaffkom version 1.33rc2 creating a FTN meeting is nicer. Create a new meeting and answer the questions, like this: 
+
+```
+(Se) tiden -> ska mö
+
+Mötets namn: Fidonews
+Beskrivning: Nyhetsbrev om Fidonet
+Typ av möte, (l)okalt, (n)ews, (f)tn: f
+(ö)ppet, (s)lutet, (h)emligt: ö
+FTN-domän: Fidonet
+Echo-tag: FIDONEWS
+
+Mötet Fidonews skapat.
+
+Du är nu medlem i Fidonews.
+```
+
+If you created FTN meetings before this version of Sklaffkom, you can still fix this. The file ```ftnconf``` is automatically created with Sklaffkom v1.33rc2 or later and if you want to be able to rename any older existing FTN based meeting you need to do this: 
+
 Now, naming these conferences like their tags may or may not be to your liking. So once the FTN conferences are created, you can perform this little "hack" to get them to look nicer (this setting will be available later from within Sklaffkom. Promise!): 
 
 1. Run ```sklaffadm conflist```. This lists all your conferences in Sklaffkom.  Make note of the number of the conference you want to rename. In this example, we want to rename ```FSX_VIDEO``` something more descriptive. 
@@ -316,6 +337,47 @@ Run ```sklaffadm conflist``` again to make sure the conference is listed correct
 ```sudo -u sklaff /usr/local/bin/ftntoss --import-all-areas --include-unsafe```
 
 If all is good, you can then repeat the process for each FTN based conference you want to rename. Make sure you set the correct tag in the ```ftnconf``` file for each FTN based conference. You cannot use the same tag in two different conferences as this will import messages for one conference into the other and vice-versa. Not good. 
+
+### Supporting several FTN networks
+
+If you are going to support and connect to several FTN networks (Fidonet, FSXNet, Amiganet, etc), there are a number of things you really need to do for outbound netmail and echomail to work properly. This is because Binkd for some reason has a problem with all outbound packets for different network ending up in the same directory (ie ```/outbound```). 
+
+To get this to work you both need to create a complete version of ```crashmail.prefs``` (because Sklaffkom reads this file) as well as separate versions of the file preferance file for each network (Fidonet get fido_crashmail.prefs, FSXNet get fsx_crashmail.prefs, for example) where you just have info about that one network.  
+
+In the ```crashmail.prefs``` you include ALL networks, paths to netmail for each network and all the FTN echos you subscribe to.  Make sure you update ```crashmail.prefs``` whenever you update a preferences file for any of the other networks. 
+
+In ``´fsx_crashmail.prefs```, for example, you specify the outbound directory for that network: 
+
+```
+INBOUND /ftn/inbound
+OUTBOUND /ftn/outboundfsx
+STATSFILE /etc/binkd/CrashMail.stats
+TEMPDIR /ftn/tmp/
+CREATEPKTDIR /ftn/tmp/
+PACKETDIR /ftn/packets/
+```
+
+You also need to configure Binkd like this so each network gets it's own outbound directory: 
+
+```
+domain fidonet /ftn/outbound 2
+domain fsxnet /ftn/outboundfsx 21
+domain amiganet /ftn/outboundamy 39
+```
+
+My script for tossing and exporting messages from all network looks something like this: 
+
+```
+sudo -u sklaff /usr/local/bin/crashmail toss settings /etc/binkd/fido_crashmail.prefs
+sudo -u sklaff /usr/local/bin/crashmail toss settings /etc/binkd/fsx_crashmail.prefs
+sudo -u sklaff /usr/local/bin/crashmail toss settings /etc/binkd/amy_crashmail.prefs
+sudo -u sklaff /usr/local/bin/ftnqueue-runner
+sudo -u sklaff /usr/local/bin/ftntoss --import-netmail
+sudo -u sklaff /usr/local/bin/ftntoss --import-all-areas --include-unsafe
+sudo -u sklaff /usr/local/bin/crashmail scan settings /etc/binkd/fido_crashmail.prefs
+sudo -u sklaff /usr/local/bin/crashmail scan settings /etc/binkd/fsx_crashmail.prefs
+sudo -u sklaff /usr/local/bin/crashmail scan settings /etc/binkd/amy_crashmail.prefs
+```
 
 ### Compiling additional software
 
