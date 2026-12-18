@@ -342,9 +342,9 @@ If all is good, you can then repeat the process for each FTN based conference yo
 
 If you are going to support and connect to several FTN networks (Fidonet, FSXNet, Amiganet, etc), there are a number of things you really need to do for outbound netmail and echomail to work properly. This is because Binkd for some reason has a problem with all outbound packets for different network ending up in the same directory (ie ```/outbound```). 
 
-To get this to work you both need to create a complete version of ```crashmail.prefs``` (because Sklaffkom reads this file) as well as separate versions of the file preferance file for each network (Fidonet get fido_crashmail.prefs, FSXNet get fsx_crashmail.prefs, for example) where you just have info about that one network.  
+To get this to work you both need to create a complete version of ```crashmail.prefs``` (because Sklaffkom reads this file) as well as separate versions of the Crashmail preference file for each network (Fidonet get ```fido_crashmail.prefs```, FSXNet get ```fsx_crashmail.prefs```, for example) where you just have info about that one network.  
 
-In the ```crashmail.prefs``` you include ALL networks, paths to netmail for each network and all the FTN echos you subscribe to.  Make sure you update ```crashmail.prefs``` whenever you update a preferences file for any of the other networks. 
+In the ```crashmail.prefs``` you include ALL networks, paths to netmail directories for each network and all the FTN echos you subscribe to, etc.  Make sure you update ```crashmail.prefs``` whenever you update a preference file for any of the other networks. 
 
 In ``´fsx_crashmail.prefs```, for example, you specify the outbound directory for that network: 
 
